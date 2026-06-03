@@ -1,0 +1,3912 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI a život | VŠ efektivně</title>
+  <meta name="description" content="Futuristická tematická stránka modulu AI a život se sekcemi o práci, vzdělávání, vztazích, zdraví a etice umělé inteligence." />
+  <style>
+    :root {
+      --bg: #040813;
+      --bg-2: #07101d;
+      --panel: rgba(8, 14, 28, 0.86);
+      --panel-2: rgba(9, 18, 36, 0.92);
+      --line: rgba(120, 157, 255, 0.24);
+      --line-strong: rgba(119, 158, 255, 0.46);
+      --text: #eef4ff;
+      --muted: #96a7cc;
+      --blue: #63b7ff;
+      --cyan: #59d5ff;
+      --violet: #8d7dff;
+      --pink: #d46dff;
+      --glow: 0 0 0 1px rgba(123, 161, 255, 0.24), 0 20px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255,255,255,.05);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(93, 126, 255, 0.16), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(138, 89, 255, 0.14), transparent 26%),
+        radial-gradient(circle at 55% 92%, rgba(19, 194, 255, 0.08), transparent 28%),
+        linear-gradient(180deg, #050912 0%, #03070f 100%);
+      min-height: 100vh;
+      letter-spacing: -0.02em;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(76, 110, 188, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 110, 188, 0.08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(255,255,255,.28), transparent 82%);
+      opacity: .45;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page-shell {
+      width: min(1620px, calc(100% - 32px));
+      margin: 10px auto 24px;
+      padding: 18px 20px 28px;
+      position: relative;
+      border: 1px solid rgba(110, 148, 255, 0.18);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(2, 6, 14, 0.82), rgba(4, 8, 18, 0.94));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.02), 0 30px 80px rgba(0,0,0,.46);
+      overflow: hidden;
+    }
+
+    .page-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.04), transparent 20%, transparent 80%, rgba(255,255,255,0.02)),
+        radial-gradient(circle at 70% 0%, rgba(126, 139, 255, 0.06), transparent 30%);
+    }
+
+    header.topbar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(13, 24, 52, 0.95), rgba(9, 14, 28, 0.95));
+      box-shadow: var(--glow);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark svg { width: 34px; height: 34px; }
+    .brand-mark path, .brand-mark circle { stroke: #7d7cff; }
+
+    .brand-copy { min-width: 0; }
+    .brand-copy strong {
+      display: block;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-copy span {
+      display: block;
+      margin-top: 7px;
+      font-size: 0.68rem;
+      line-height: 1.45;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    nav.left-index {
+      position: absolute;
+      left: 0;
+      top: 116px;
+      bottom: auto;
+      width: 84px;
+      border: 1px solid rgba(103, 140, 255, 0.16);
+      border-left: none;
+      border-radius: 0 0 24px 0;
+      padding: 34px 18px 28px 18px;
+      background: linear-gradient(180deg, rgba(6, 11, 23, 0.76), rgba(7, 12, 23, 0.42));
+      z-index: 1;
+    }
+    nav.left-index ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+    nav.left-index a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #79adff;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      opacity: .95;
+    }
+    nav.left-index a::before {
+      content: "";
+      width: 8px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(122,174,255,.85));
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mini-action, .subscribe-btn {
+      height: 52px;
+      border-radius: 15px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(124, 160, 255, 0.18);
+      background: linear-gradient(180deg, rgba(7, 13, 25, 0.88), rgba(5, 10, 20, 0.92));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+      color: #eaf2ff;
+    }
+    .mini-action .icon {
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      color: #9ebeff;
+      font-size: 1rem;
+    }
+    .subscribe-btn {
+      min-width: 154px;
+      justify-content: center;
+      background: linear-gradient(90deg, #44dbff 0%, #5b9cff 22%, #7e7dff 100%);
+      color: white;
+      border-color: rgba(198, 218, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(99, 136, 255, 0.34), inset 0 1px 0 rgba(255,255,255,.32);
+    }
+    .subscribe-btn span:last-child { font-size: 1rem; margin-left: 6px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.03fr 1fr;
+      gap: 28px;
+      padding: 22px 28px 34px 78px;
+      align-items: stretch;
+      position: relative;
+      z-index: 2;
+      min-height: 470px;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(2,6,14,0.10) 0%, rgba(2,6,14,0.16) 18%, rgba(2,6,14,0.22) 40%, rgba(2,6,14,0.68) 78%, rgba(2,6,14,0.98) 100%),
+        linear-gradient(90deg, rgba(2,5,12,0.96) 0%, rgba(2,5,12,0.86) 24%, rgba(2,5,12,0.52) 44%, rgba(2,5,12,0.34) 56%, rgba(2,5,12,0.48) 70%, rgba(2,5,12,0.82) 100%),
+        url('hero-math-bg.png') center top / cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(93, 132, 255, 0.16), transparent 16%),
+        radial-gradient(circle at 78% 28%, rgba(211, 116, 255, 0.12), transparent 15%),
+        linear-gradient(180deg, rgba(255,255,255,.015), transparent 18%, transparent 72%, rgba(3,7,15,.22) 84%, rgba(3,7,15,.78) 95%, rgba(3,7,15,1) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3,7,15,0.14) 0%, rgba(3,7,15,0.03) 34%, rgba(3,7,15,0.02) 58%, rgba(3,7,15,0.18) 100%),
+        linear-gradient(180deg, rgba(3,7,15,0) 0%, rgba(3,7,15,0) 64%, rgba(3,7,15,0.30) 82%, rgba(3,7,15,0.85) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      padding: 34px 0 0 8px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(3rem, 5vw, 5.3rem);
+      line-height: 0.97;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+      font-weight: 900;
+      color: #f3f6ff;
+      text-shadow: 0 0 24px rgba(113,130,255,.16);
+    }
+    .hero-copy p {
+      margin: 16px 0 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.22rem;
+      line-height: 1.58;
+      letter-spacing: -0.02em;
+    }
+    .hero-ctas {
+      display: flex;
+      position: relative;
+      z-index: 3;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-primary, .cta-secondary {
+      height: 54px;
+      border-radius: 14px;
+      padding: 0 26px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid rgba(117, 154, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cta-primary {
+      color: white;
+      background: linear-gradient(90deg, #53d7ff 0%, #5c9cff 25%, #796bff 100%);
+      box-shadow: 0 14px 30px rgba(67, 106, 255, 0.32), inset 0 1px 0 rgba(255,255,255,.32);
+    }
+    .cta-secondary {
+      color: #dfeaff;
+      background: linear-gradient(180deg, rgba(7, 12, 23, 0.88), rgba(4, 8, 17, 0.9));
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 410px;
+      isolation: isolate;
+      overflow: hidden;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 67% 38%, rgba(126, 223, 255, 0.14), transparent 18%),
+        radial-gradient(circle at 70% 42%, rgba(132, 103, 255, 0.14), transparent 24%),
+        linear-gradient(90deg, rgba(4,8,18,0.04) 0%, rgba(4,8,18,0) 20%, rgba(4,8,18,0.10) 72%, rgba(4,8,18,0.42) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-portrait {
+      position: absolute;
+      inset: -2% -1% -2% 4%;
+      background: url('hero-brain-portrait.png') right center / contain no-repeat;
+      filter: brightness(0.98) saturate(1.06) contrast(1.04);
+      z-index: 2;
+    }
+    .hero-portrait::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 76% 49%, rgba(4,8,18,0) 24%, rgba(4,8,18,0.04) 38%, rgba(4,8,18,0.16) 52%, rgba(4,8,18,0.46) 72%, rgba(4,8,18,0.88) 88%, rgba(4,8,18,1) 100%),
+        linear-gradient(90deg, rgba(4,8,18,1) 0%, rgba(4,8,18,0.88) 8%, rgba(4,8,18,0.28) 28%, rgba(4,8,18,0.06) 44%, rgba(4,8,18,0.04) 62%, rgba(4,8,18,0.18) 80%, rgba(4,8,18,0.70) 94%, rgba(4,8,18,0.96) 100%);
+      pointer-events: none;
+    }
+    .hero-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 42%, rgba(137, 196, 255, 0.20), transparent 10%),
+        radial-gradient(circle at 77% 34%, rgba(214, 129, 255, 0.18), transparent 12%),
+        radial-gradient(circle at 84% 56%, rgba(77, 212, 255, 0.10), transparent 12%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .hero-figure {
+      position: absolute;
+      left: 8%;
+      top: 10%;
+      width: 42%;
+      height: 78%;
+      z-index: 2;
+    }
+    .hero-figure svg { width: 100%; height: 100%; filter: drop-shadow(0 0 18px rgba(89, 205, 255, 0.18)); }
+    .hero-figure, .hero-city, .hero-hud, .hero-orbit { display: none; }
+
+    .hero-city {
+      position: absolute;
+      right: 6%;
+      bottom: 8%;
+      width: 54%;
+      height: 58%;
+      z-index: 2;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(157, 120, 255, 0.36), transparent 55%),
+        radial-gradient(circle at 50% 40%, rgba(77, 213, 255, 0.22), transparent 48%);
+      filter: drop-shadow(0 0 28px rgba(116, 127, 255, 0.18));
+    }
+    .city-ring, .city-ring::before, .city-ring::after {
+      content: "";
+      position: absolute;
+      inset: 6% 4% 0 4%;
+      border-radius: 50%;
+      border: 1px solid rgba(119, 209, 255, 0.22);
+    }
+    .city-ring::before { inset: 14% 10% 6% 10%; border-color: rgba(173, 117, 255, 0.2); }
+    .city-ring::after { inset: 22% 18% 12% 18%; border-color: rgba(112, 176, 255, 0.18); }
+
+    .city-platform {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 10%;
+      height: 18%;
+      border-radius: 50%;
+      border: 1px solid rgba(122, 175, 255, 0.22);
+      background: radial-gradient(circle at 50% 40%, rgba(118, 187, 255, 0.18), rgba(47, 79, 168, 0.05) 65%, transparent 70%);
+      box-shadow: 0 0 26px rgba(104, 127, 255, 0.14), inset 0 0 24px rgba(107, 210, 255, 0.08);
+    }
+    .city-platform .tower {
+      position: absolute;
+      bottom: 36%;
+      width: clamp(14px, 2vw, 26px);
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, rgba(148, 194, 255, 0.92), rgba(95, 126, 255, 0.14));
+      box-shadow: inset 0 0 0 1px rgba(176, 223, 255, 0.14), 0 0 18px rgba(109, 205, 255, 0.24);
+    }
+    .tower::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      width: 2px;
+      height: 12px;
+      transform: translateX(-50%);
+      background: rgba(125, 220, 255, 0.75);
+    }
+    .t1 { left: 8%; height: 32%; }
+    .t2 { left: 18%; height: 46%; }
+    .t3 { left: 28%; height: 72%; }
+    .t4 { left: 40%; height: 42%; }
+    .t5 { left: 50%; height: 64%; }
+    .t6 { left: 60%; height: 82%; }
+    .t7 { left: 71%; height: 54%; }
+    .t8 { left: 82%; height: 74%; }
+
+    .hero-hud {
+      position: absolute;
+      left: 6%;
+      top: 16%;
+      width: 28%;
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      background: linear-gradient(180deg, rgba(9, 16, 31, 0.78), rgba(8, 12, 24, 0.55));
+      border: 1px solid rgba(114, 156, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+      z-index: 3;
+      backdrop-filter: blur(6px);
+    }
+    .hero-hud .eyebrow {
+      font-size: .76rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #78adff;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .hero-hud .hud-title {
+      font-size: .98rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      color: #d7e5ff;
+      letter-spacing: .02em;
+    }
+    .hud-bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.06); margin-bottom: 10px; overflow: hidden; }
+    .hud-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #4ce2ff, #7683ff); }
+    .hud-bar:nth-child(3) span { width: 76%; }
+    .hud-bar:nth-child(4) span { width: 58%; }
+    .hero-orbit {
+      position: absolute;
+      left: 34%;
+      top: 6%;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 1px solid rgba(118, 180, 255, 0.26);
+      box-shadow: 0 0 24px rgba(101, 211, 255, 0.18), inset 0 0 24px rgba(122,125,255,.12);
+      z-index: 3;
+    }
+    .hero-orbit::before, .hero-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(203, 111, 255, 0.22);
+    }
+    .hero-orbit::after { inset: 33px; border-color: rgba(92, 223, 255, 0.26); }
+    .hero-orbit span {
+      position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #6de0ff;
+      box-shadow: 0 0 18px rgba(101, 224, 255, 0.8);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(230px, 0.9fr) minmax(230px, 0.9fr) minmax(280px, 0.88fr);
+      gap: 18px;
+      padding: 0 0 14px;
+      position: relative;
+      z-index: 2;
+      align-items: start;
+    }
+
+    .feature-card, .small-card, .side-card, .map-card, .stats-card, .topics-ribbon {
+      background: linear-gradient(180deg, rgba(7, 13, 25, 0.82), rgba(5, 10, 19, 0.9));
+      border: 1px solid rgba(104, 141, 255, 0.18);
+      border-radius: 24px;
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card {
+      min-height: 430px;
+      padding: 18px 18px 14px;
+    }
+    .feature-image {
+      height: 250px;
+      border-radius: 18px;
+      border: 1px solid rgba(120, 160, 255, 0.14);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(145, 225, 255, 0.76), transparent 5%),
+        radial-gradient(circle at 50% 50%, rgba(145, 225, 255, 0.3), transparent 15%),
+        radial-gradient(circle at 50% 50%, rgba(77, 173, 255, 0.16), transparent 34%),
+        linear-gradient(135deg, rgba(6, 17, 38, 0.92), rgba(9, 17, 34, 0.84));
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 0 18%, rgba(103, 181, 255, 0.09) 20%, transparent 22%),
+        linear-gradient(65deg, transparent 0 73%, rgba(200, 132, 255, 0.09) 75%, transparent 77%);
+      opacity: .8;
+    }
+    .feature-image svg { width: 100%; height: 100%; display: block; }
+    .tag {
+      position: absolute;
+      top: 14px; left: 14px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(142, 163, 255, 0.18);
+      background: linear-gradient(90deg, rgba(105, 83, 255, .32), rgba(75, 119, 255, .18));
+      color: #cfd3ff;
+    }
+    .reading-time {
+      position: absolute;
+      top: 14px; right: 14px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 11, 23, 0.56);
+      color: #b4c5e8;
+      border: 1px solid rgba(120, 160, 255, 0.14);
+    }
+    .reading-time::before {
+      content: "◷";
+      font-size: .78rem;
+      color: #89bfff;
+    }
+
+    .feature-copy { padding: 18px 8px 0; }
+    .feature-copy h2 { margin: 0; font-size: clamp(2rem, 3vw, 3.05rem); line-height: 1.06; font-weight: 800; }
+    .feature-copy p {
+      margin: 14px 0 0;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 92%;
+    }
+    .feature-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(124, 161, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: .78rem;
+      color: #84beff;
+      font-weight: 800;
+    }
+    .feature-footer a { display: inline-flex; align-items: center; gap: 10px; }
+
+    .cards-grid {
+      display: contents;
+    }
+
+    .cards-grid > .small-card:nth-child(1) { grid-column: 3; grid-row: 1; }
+    .cards-grid > .small-card:nth-child(2) { grid-column: 4; grid-row: 1; }
+    .cards-grid > .small-card:nth-child(3) { grid-column: 3; grid-row: 2; }
+    .cards-grid > .small-card:nth-child(4) { grid-column: 4; grid-row: 2; }
+
+    .small-card {
+      min-height: 206px;
+      padding: 14px 16px 18px;
+    }
+    .small-card .thumb {
+      height: 80px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background:
+        linear-gradient(135deg, rgba(85, 127, 255, 0.18), rgba(88, 200, 255, 0.05)),
+        linear-gradient(180deg, rgba(5, 11, 23, 0.96), rgba(7, 11, 21, 0.92));
+      border: 1px solid rgba(116, 155, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 44%;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.24));
+    }
+    .thumb.art-work {
+      background:
+        radial-gradient(circle at 62% 40%, rgba(119, 202, 255, 0.45), transparent 20%),
+        linear-gradient(135deg, rgba(8, 17, 37, 0.94), rgba(6, 10, 20, 0.92));
+    }
+    .thumb.art-life {
+      background:
+        radial-gradient(circle at 50% 54%, rgba(98, 191, 255, 0.42), transparent 18%),
+        linear-gradient(135deg, rgba(9, 18, 38, 0.94), rgba(5, 10, 20, 0.92));
+    }
+    .thumb.art-love {
+      background:
+        radial-gradient(circle at 50% 46%, rgba(196, 114, 255, 0.44), transparent 18%),
+        linear-gradient(135deg, rgba(18, 13, 35, 0.94), rgba(7, 11, 21, 0.92));
+    }
+    .thumb.art-study {
+      background:
+        radial-gradient(circle at 55% 42%, rgba(87, 188, 255, 0.44), transparent 18%),
+        linear-gradient(135deg, rgba(8, 17, 37, 0.94), rgba(6, 10, 20, 0.92));
+    }
+    .thumb.art-health {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(106, 222, 255, 0.34), transparent 20%),
+        linear-gradient(135deg, rgba(8, 16, 34, 0.94), rgba(6, 10, 20, 0.92));
+    }
+    .thumb.art-ethics {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(145, 141, 255, 0.36), transparent 20%),
+        linear-gradient(135deg, rgba(15, 13, 35, 0.94), rgba(7, 11, 21, 0.92));
+    }
+    .thumb svg { width: 100%; height: 100%; display: block; opacity: .88; }
+
+    .thumb.thumb-photo {
+      background:
+        linear-gradient(180deg, rgba(4, 8, 18, .12) 0%, rgba(4, 8, 18, .18) 36%, rgba(4, 8, 18, .32) 100%),
+        linear-gradient(90deg, rgba(4, 8, 18, .14) 0%, rgba(4, 8, 18, .04) 34%, rgba(4, 8, 18, .18) 100%),
+        url('card-prace-s-ai.png') center center / cover no-repeat !important;
+      box-shadow: inset 0 0 0 1px rgba(160, 202, 255, .12), inset 0 -20px 38px rgba(0, 0, 0, .16);
+    }
+    .thumb.thumb-photo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), transparent 18%, transparent 74%, rgba(0,0,0,.08)),
+        linear-gradient(90deg, rgba(5, 10, 20, .03), transparent 18%, transparent 82%, rgba(5, 10, 20, .16));
+      pointer-events: none;
+      z-index: 0;
+    }
+    .thumb.thumb-photo .tag,
+    .thumb.thumb-photo .reading-time {
+      position: absolute;
+      z-index: 2;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .thumb.thumb-photo .tag {
+      background: linear-gradient(90deg, rgba(101, 81, 255, .54), rgba(80, 119, 255, .30));
+    }
+    .thumb.thumb-photo .reading-time {
+      background: rgba(6, 11, 23, 0.62);
+    }
+
+    .thumb.thumb-photo-expert {
+      background:
+        linear-gradient(180deg, rgba(12, 8, 20, .10) 0%, rgba(12, 8, 20, .16) 38%, rgba(12, 8, 20, .30) 100%),
+        linear-gradient(90deg, rgba(16, 10, 26, .12) 0%, rgba(16, 10, 26, .03) 34%, rgba(16, 10, 26, .18) 100%),
+        url('card-odborne.png') center center / cover no-repeat !important;
+      box-shadow: inset 0 0 0 1px rgba(208, 174, 255, .12), inset 0 -20px 38px rgba(0, 0, 0, .14);
+    }
+    .thumb.thumb-photo-expert::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.035), transparent 18%, transparent 74%, rgba(0,0,0,.06)),
+        linear-gradient(90deg, rgba(18, 10, 28, .04), transparent 18%, transparent 82%, rgba(18, 10, 28, .16));
+      pointer-events: none;
+      z-index: 0;
+    }
+    .thumb.thumb-photo-tips {
+      background:
+        linear-gradient(180deg, rgba(12, 18, 10, .10) 0%, rgba(12, 18, 10, .16) 38%, rgba(12, 18, 10, .28) 100%),
+        linear-gradient(90deg, rgba(18, 24, 10, .10) 0%, rgba(18, 24, 10, .03) 34%, rgba(18, 24, 10, .16) 100%),
+        url('card-tipy-triky.png') center center / cover no-repeat !important;
+      box-shadow: inset 0 0 0 1px rgba(201, 226, 162, .14), inset 0 -20px 38px rgba(0, 0, 0, .14);
+    }
+    .thumb.thumb-photo-tips::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.035), transparent 18%, transparent 74%, rgba(0,0,0,.06)),
+        linear-gradient(90deg, rgba(16, 24, 10, .04), transparent 18%, transparent 82%, rgba(16, 24, 10, .16));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .small-card h3 {
+      margin: 0;
+      font-size: 1.52rem;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+    .small-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 0.97rem;
+      min-height: 44px;
+    }
+    .card-cta {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(120, 160, 255, 0.18);
+      background: linear-gradient(180deg, rgba(8, 14, 27, 0.95), rgba(6, 11, 21, 0.92));
+      color: #a8c4ff;
+      font-size: 1.1rem;
+    }
+
+    .side-column {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+      grid-column: 5;
+      grid-row: 1 / span 2;
+    }
+    .side-card { padding: 18px; }
+    .side-card h4 {
+      margin: 0 0 14px;
+      font-size: 1.08rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #dfe8ff;
+    }
+    .quick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .quick-list li {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(125, 163, 255, 0.1);
+    }
+    .quick-list li:last-child { padding-bottom: 0; border-bottom: none; }
+    .mini-thumb {
+      height: 52px;
+      border-radius: 12px;
+      border: 1px solid rgba(114, 154, 255, 0.14);
+      background: linear-gradient(135deg, rgba(8, 17, 37, 0.94), rgba(6, 10, 20, 0.92));
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(99, 172, 255, 0.28), transparent 24%);
+    }
+    .quick-list strong { display: block; font-size: 1rem; line-height: 1.3; }
+    .quick-list span { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.35; margin-top: 4px; }
+    .quick-list time {
+      color: #95acd6;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      white-space: nowrap;
+    }
+    .side-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #7db7ff;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.58fr 1fr;
+      gap: 18px;
+      padding-top: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-card, .stats-card { padding: 18px; }
+    .map-card h4, .stats-card h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #dfe8ff;
+    }
+    .map-card p, .stats-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+      max-width: 86%;
+    }
+    .map-visual {
+      height: 150px;
+      margin-top: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(122, 158, 255, 0.14);
+      background: linear-gradient(180deg, rgba(7, 14, 28, 0.86), rgba(6, 11, 21, 0.86));
+      position: relative;
+      overflow: hidden;
+    }
+    .map-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 19%, rgba(123, 178, 255, 0.14) 20%, transparent 21%),
+        linear-gradient(180deg, transparent 0 79%, rgba(123, 178, 255, 0.12) 80%, transparent 81%);
+    }
+    .node {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      border: 1px solid rgba(131, 166, 255, 0.2);
+      background: linear-gradient(180deg, rgba(10, 16, 33, 0.95), rgba(6, 10, 20, 0.92));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(83, 142, 255, 0.14);
+      color: #dbebff;
+      font-size: 0.72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+    }
+    .node.core {
+      left: 43%; top: 34%; width: 86px; height: 86px; border-radius: 24px;
+      color: #88e3ff; font-size: 0.9rem;
+      box-shadow: 0 0 28px rgba(92, 208, 255, 0.22);
+    }
+    .node.n1 { left: 15%; top: 26%; }
+    .node.n2 { left: 18%; top: 76%; transform: translateY(-50%); }
+    .node.n3 { left: 63%; top: 16%; }
+    .node.n4 { left: 73%; top: 58%; }
+    .node.n5 { left: 57%; top: 68%; }
+    .connector {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(116, 155, 255, 0), rgba(116, 155, 255, .7), rgba(116, 155, 255, 0));
+      transform-origin: left center;
+      opacity: .8;
+    }
+
+    .stats-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .stat-tile {
+      min-height: 136px;
+      border-radius: 20px;
+      border: 1px solid rgba(121, 159, 255, 0.14);
+      background: linear-gradient(180deg, rgba(8, 13, 26, 0.9), rgba(6, 10, 19, 0.94));
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-tile::before {
+      content: "";
+      position: absolute;
+      top: 14px; left: 16px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(127, 168, 255, 0.18);
+      box-shadow: inset 0 0 14px rgba(114, 194, 255, 0.08);
+    }
+    .stat-number {
+      font-size: 2.05rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #dbeeff;
+    }
+    .stat-label {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: .9rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topics-ribbon {
+      margin-top: 18px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0,1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .topic-pill {
+      min-height: 74px;
+      border-radius: 18px;
+      border: 1px solid rgba(118, 156, 255, 0.14);
+      background: linear-gradient(180deg, rgba(8, 14, 28, 0.76), rgba(6, 10, 20, 0.86));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .topic-pill .pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .78rem;
+      color: #9ac7ff;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .topic-pill strong {
+      font-size: .98rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #e4edff;
+    }
+    .topic-pill .count { color: var(--muted); font-size: .82rem; }
+    .topic-pill svg { width: 16px; height: 16px; }
+    .topics-ribbon .topic-pill:last-child {
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(10, 18, 36, 0.84), rgba(8, 14, 28, 0.94));
+    }
+
+    .outline-corners::before, .outline-corners::after {
+      content: "";
+      position: absolute;
+      width: 22px; height: 22px;
+      border: 1px solid rgba(117, 161, 255, 0.22);
+    }
+    .outline-corners::before { left: 10px; top: 10px; border-right: none; border-bottom: none; }
+    .outline-corners::after { right: 10px; bottom: 10px; border-left: none; border-top: none; }
+
+
+
+    /* Premium sci-fi HUD featured article card — polygonal frame, not a rounded rectangle. */
+    .featured-hud-card {
+      position: relative;
+      grid-column: 1 / span 2;
+      grid-row: 1 / span 2;
+      min-height: 0;
+      height: 100%;
+      padding: 1px;
+      isolation: isolate;
+      background:
+        linear-gradient(135deg, rgba(91, 224, 255, .92), rgba(109, 91, 255, .56) 42%, rgba(215, 100, 255, .72) 74%, rgba(91, 224, 255, .42));
+      clip-path: polygon(0 42px, 42px 0, calc(100% - 72px) 0, 100% 72px, 100% calc(100% - 46px), calc(100% - 46px) 100%, 52px 100%, 0 calc(100% - 52px));
+      box-shadow:
+        0 0 0 1px rgba(80, 220, 255, .10),
+        0 24px 70px rgba(0, 0, 0, .42),
+        0 0 42px rgba(82, 202, 255, .16),
+        0 0 76px rgba(151, 90, 255, .10);
+    }
+
+    .featured-hud-card::before,
+    .featured-hud-card::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .featured-hud-card::before {
+      inset: 8px;
+      clip-path: polygon(0 35px, 35px 0, calc(100% - 58px) 0, 100% 58px, 100% calc(100% - 38px), calc(100% - 38px) 100%, 44px 100%, 0 calc(100% - 44px));
+      border: 1px solid rgba(101, 220, 255, .28);
+      background:
+        linear-gradient(90deg, rgba(96, 219, 255, .45), transparent 16%, transparent 84%, rgba(182, 108, 255, .38)) top left / 100% 1px no-repeat,
+        linear-gradient(90deg, rgba(182, 108, 255, .42), transparent 18%, transparent 80%, rgba(96, 219, 255, .34)) bottom left / 100% 1px no-repeat,
+        linear-gradient(180deg, rgba(96, 219, 255, .34), transparent 28%, transparent 72%, rgba(182, 108, 255, .24)) left top / 1px 100% no-repeat,
+        linear-gradient(180deg, rgba(182, 108, 255, .30), transparent 26%, transparent 72%, rgba(96, 219, 255, .24)) right top / 1px 100% no-repeat;
+      opacity: .95;
+    }
+
+    .featured-hud-card::after {
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 12%, rgba(89, 217, 255, .68) 12% 24%, transparent 24% 100%) top 13px left 72px / 260px 1px no-repeat,
+        linear-gradient(90deg, transparent 0 58%, rgba(184, 111, 255, .66) 58% 78%, transparent 78% 100%) top 24px right 36px / 310px 1px no-repeat,
+        linear-gradient(90deg, rgba(184, 111, 255, .65), transparent 44%, rgba(89, 217, 255, .52)) bottom 18px left 44px / calc(100% - 88px) 1px no-repeat;
+      filter: drop-shadow(0 0 8px rgba(89, 217, 255, .28));
+    }
+
+    .featured-hud-inner {
+      position: relative;
+      min-height: 100%;
+      height: 100%;
+      padding: 18px 18px 18px;
+      background:
+        radial-gradient(circle at 21% 10%, rgba(82, 212, 255, .15), transparent 28%),
+        radial-gradient(circle at 84% 78%, rgba(167, 97, 255, .15), transparent 26%),
+        linear-gradient(180deg, rgba(4, 11, 25, .96), rgba(5, 10, 20, .92));
+      clip-path: polygon(0 41px, 41px 0, calc(100% - 71px) 0, 100% 71px, 100% calc(100% - 45px), calc(100% - 45px) 100%, 51px 100%, 0 calc(100% - 51px));
+      overflow: hidden;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-hud-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(112, 180, 255, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 180, 255, .045) 1px, transparent 1px),
+        linear-gradient(115deg, transparent 0%, rgba(99, 226, 255, .08) 31%, transparent 47%, rgba(170, 94, 255, .07) 72%, transparent 100%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
+      mask-image: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72) 55%, rgba(255,255,255,.52));
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .featured-hud-notch {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .featured-hud-notch.left {
+      left: 0;
+      top: 78px;
+      width: 28px;
+      height: 92px;
+      background:
+        linear-gradient(180deg, rgba(91, 224, 255, .75), transparent 70%) left top / 1px 100% no-repeat,
+        linear-gradient(90deg, rgba(91, 224, 255, .55), transparent) left top / 100% 1px no-repeat,
+        linear-gradient(90deg, rgba(91, 224, 255, .34), transparent) left bottom / 70% 1px no-repeat;
+    }
+    .featured-hud-notch.right {
+      right: 0;
+      bottom: 94px;
+      width: 34px;
+      height: 118px;
+      background:
+        linear-gradient(180deg, transparent, rgba(188, 100, 255, .65) 30%, transparent) right top / 1px 100% no-repeat,
+        linear-gradient(90deg, transparent, rgba(188, 100, 255, .55)) right top / 100% 1px no-repeat,
+        linear-gradient(90deg, transparent, rgba(91, 224, 255, .34)) right bottom / 72% 1px no-repeat;
+    }
+
+    .featured-hud-image-wrap {
+      position: relative;
+      height: 232px;
+      clip-path: polygon(0 28px, 28px 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%);
+      overflow: hidden;
+      border: 1px solid rgba(101, 220, 255, .20);
+      background: #030813;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.04),
+        0 18px 44px rgba(0,0,0,.28);
+      z-index: 2;
+    }
+
+    .featured-hud-image-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 58% center;
+      filter: brightness(.92) saturate(1.08) contrast(1.04);
+      transform: scale(1.02);
+    }
+
+    .featured-hud-image-wrap::before,
+    .featured-hud-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .featured-hud-image-wrap::before {
+      background:
+        linear-gradient(180deg, rgba(2,6,14,.05), rgba(2,6,14,.08) 42%, rgba(2,6,14,.82) 100%),
+        linear-gradient(90deg, rgba(2,6,14,.52), rgba(2,6,14,.05) 42%, rgba(2,6,14,.15) 76%, rgba(2,6,14,.68));
+      z-index: 2;
+    }
+    .featured-hud-image-wrap::after {
+      background:
+        linear-gradient(90deg, rgba(92, 224, 255, .50), transparent 24%, transparent 78%, rgba(184, 111, 255, .44)) top left / 100% 1px no-repeat,
+        linear-gradient(90deg, rgba(184, 111, 255, .48), transparent 32%, rgba(92, 224, 255, .38)) bottom left / 100% 1px no-repeat;
+      z-index: 3;
+    }
+
+    .featured-hud-meta {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .featured-hud-badge,
+    .featured-hud-time {
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      color: #dceeff;
+      border: 1px solid rgba(115, 184, 255, .26);
+      background: linear-gradient(90deg, rgba(64, 88, 255, .30), rgba(83, 217, 255, .14));
+      clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+      font-size: .72rem;
+      line-height: 1;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      text-shadow: 0 0 16px rgba(122, 207, 255, .18);
+      box-shadow: 0 0 18px rgba(93, 210, 255, .08), inset 0 1px 0 rgba(255,255,255,.07);
+    }
+
+    .featured-hud-time {
+      background: linear-gradient(90deg, rgba(5, 12, 26, .76), rgba(52, 30, 88, .58));
+      color: #bcd1f5;
+      border-color: rgba(182, 111, 255, .22);
+    }
+
+    .featured-hud-body {
+      position: relative;
+      z-index: 2;
+      padding: 22px 22px 0;
+      flex: 1 1 auto;
+    }
+
+    .featured-hud-title {
+      margin: 0;
+      max-width: 12.8ch;
+      color: #f5f9ff;
+      font-size: clamp(2rem, 3.5vw, 3.28rem);
+      line-height: 1.02;
+      font-weight: 850;
+      letter-spacing: -.06em;
+      text-shadow: 0 0 24px rgba(91, 224, 255, .10);
+      text-wrap: balance;
+    }
+
+    .featured-hud-text {
+      margin: 15px 0 0;
+      max-width: 95%;
+      color: #9db0d5;
+      font-size: .99rem;
+      line-height: 1.5;
+      letter-spacing: -.02em;
+    }
+
+    .featured-hud-footer {
+      position: relative;
+      z-index: 2;
+      margin: 22px 22px 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(110, 174, 255, .13);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #8dbfff;
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .featured-hud-footer::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 38%;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(91, 224, 255, .88), transparent);
+      filter: drop-shadow(0 0 8px rgba(91,224,255,.34));
+    }
+
+    .featured-hud-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 38px;
+      padding: 0 15px 0 18px;
+      color: #ebf8ff;
+      background: linear-gradient(90deg, rgba(31, 80, 160, .72), rgba(83, 215, 255, .28), rgba(144, 89, 255, .36));
+      border: 1px solid rgba(103, 221, 255, .25);
+      clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+      box-shadow: 0 0 22px rgba(90, 216, 255, .10), inset 0 1px 0 rgba(255,255,255,.08);
+      transition: transform .18s ease, filter .18s ease;
+    }
+    .featured-hud-cta:hover { transform: translateY(-1px); filter: saturate(1.08); }
+
+    .featured-hud-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(91,224,255,.42), transparent);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .featured-hud-scanline.top { top: 56px; }
+    .featured-hud-scanline.bottom { bottom: 74px; }
+
+    @media (max-width: 720px) {
+      .featured-hud-card { min-height: auto; }
+      .featured-hud-inner { min-height: auto; padding: 14px 14px 18px; }
+      .featured-hud-image-wrap { height: 220px; }
+      .featured-hud-title { max-width: 100%; font-size: 2.05rem; }
+      .featured-hud-footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 1380px) {
+      .page-shell { width: min(100% - 20px, 1500px); }
+      .hero {
+      display: grid;
+      grid-template-columns: 1.03fr 1fr;
+      gap: 28px;
+      padding: 22px 28px 34px 78px;
+      align-items: stretch;
+      position: relative;
+      z-index: 2;
+      min-height: 470px;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(2,6,14,0.10) 0%, rgba(2,6,14,0.16) 18%, rgba(2,6,14,0.22) 40%, rgba(2,6,14,0.68) 78%, rgba(2,6,14,0.98) 100%),
+        linear-gradient(90deg, rgba(2,5,12,0.96) 0%, rgba(2,5,12,0.86) 24%, rgba(2,5,12,0.52) 44%, rgba(2,5,12,0.34) 56%, rgba(2,5,12,0.48) 70%, rgba(2,5,12,0.82) 100%),
+        url('hero-math-bg.png') center top / cover no-repeat;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.02);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 68% 34%, rgba(93, 132, 255, 0.16), transparent 16%),
+        radial-gradient(circle at 78% 28%, rgba(211, 116, 255, 0.12), transparent 15%),
+        linear-gradient(180deg, rgba(255,255,255,.015), transparent 18%, transparent 72%, rgba(3,7,15,.22) 84%, rgba(3,7,15,.78) 95%, rgba(3,7,15,1) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(3,7,15,0.14) 0%, rgba(3,7,15,0.03) 34%, rgba(3,7,15,0.02) 58%, rgba(3,7,15,0.18) 100%),
+        linear-gradient(180deg, rgba(3,7,15,0) 0%, rgba(3,7,15,0) 64%, rgba(3,7,15,0.30) 82%, rgba(3,7,15,0.85) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-copy { padding-top: 12px; }
+      .hero-copy p { font-size: 1rem; }
+      .hero-visual { min-height: 260px; }
+      .hero-portrait { background-size: contain; background-position: 100% center; }
+      .topics-ribbon { grid-template-columns: 1fr; }
+      .feature-copy h2 { font-size: 1.9rem; }
+      .small-card h3 { font-size: 1.25rem; }
+      .main-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .featured-hud-card {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+      .cards-grid > .small-card:nth-child(1),
+      .cards-grid > .small-card:nth-child(2),
+      .cards-grid > .small-card:nth-child(3),
+      .cards-grid > .small-card:nth-child(4) {
+        grid-column: auto;
+        grid-row: auto;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .side-column {
+        grid-column: 1 / -1;
+        grid-row: auto;
+      }
+    }
+  </style>
+
+
+<style id="ai-life-layout-polish-v68">
+  /* Kompoziční korekce: žádný nový styl, jen rytmus, safe areas a zarovnání. */
+  .main-grid {
+    display: grid !important;
+    grid-template-columns: minmax(430px, 1.18fr) minmax(520px, 1.42fr) minmax(300px, .78fr) !important;
+    gap: 22px !important;
+    align-items: stretch !important;
+    padding-top: 0 !important;
+  }
+
+  .featured-hud-card {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    height: auto !important;
+    min-height: 100% !important;
+    display: flex !important;
+    clip-path: polygon(0 38px, 38px 0, calc(100% - 54px) 0, 100% 54px, 100% calc(100% - 42px), calc(100% - 42px) 100%, 48px 100%, 0 calc(100% - 48px)) !important;
+  }
+
+  .featured-hud-card::before {
+    inset: 9px !important;
+    clip-path: polygon(0 31px, 31px 0, calc(100% - 44px) 0, 100% 44px, 100% calc(100% - 35px), calc(100% - 35px) 100%, 40px 100%, 0 calc(100% - 40px)) !important;
+  }
+
+  .featured-hud-inner {
+    min-height: 100% !important;
+    width: 100% !important;
+    padding: 24px 24px 22px !important;
+    clip-path: polygon(0 37px, 37px 0, calc(100% - 53px) 0, 100% 53px, 100% calc(100% - 41px), calc(100% - 41px) 100%, 47px 100%, 0 calc(100% - 47px)) !important;
+  }
+
+  .featured-hud-meta {
+    top: 26px !important;
+    left: 32px !important;
+    right: 68px !important;
+    gap: 18px !important;
+    align-items: flex-start !important;
+  }
+
+  .featured-hud-badge,
+  .featured-hud-time {
+    min-height: 30px !important;
+    padding-inline: 13px !important;
+    font-size: .68rem !important;
+    letter-spacing: .15em !important;
+  }
+
+  .featured-hud-time {
+    margin-right: 10px !important;
+    flex: 0 0 auto !important;
+  }
+
+  .featured-hud-image-wrap {
+    height: 238px !important;
+    clip-path: polygon(0 24px, 24px 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%) !important;
+  }
+
+  .featured-hud-image-wrap img {
+    object-position: 60% center !important;
+    filter: brightness(.98) saturate(1.08) contrast(1.03) !important;
+  }
+
+  .featured-hud-body {
+    padding: 24px 30px 0 !important;
+  }
+
+  .featured-hud-title {
+    max-width: 14.6ch !important;
+    font-size: clamp(2.35rem, 3.05vw, 3.25rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -.058em !important;
+  }
+
+  .featured-hud-text {
+    max-width: 94% !important;
+    margin-top: 14px !important;
+    font-size: .98rem !important;
+    line-height: 1.48 !important;
+  }
+
+  .featured-hud-footer {
+    margin: 20px 30px 0 !important;
+    padding-top: 15px !important;
+    gap: 14px !important;
+  }
+
+  .featured-hud-cta {
+    min-height: 36px !important;
+    padding: 0 14px 0 16px !important;
+    white-space: nowrap !important;
+  }
+
+  .featured-hud-scanline.top { top: 66px !important; }
+  .featured-hud-scanline.bottom { bottom: 82px !important; }
+
+  .cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    align-content: stretch !important;
+    grid-column: 2 !important;
+    grid-row: auto !important;
+  }
+
+  .cards-grid > .small-card:nth-child(1),
+  .cards-grid > .small-card:nth-child(2),
+  .cards-grid > .small-card:nth-child(3),
+  .cards-grid > .small-card:nth-child(4),
+  .cards-grid > .small-card:nth-child(5),
+  .cards-grid > .small-card:nth-child(6) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  .small-card {
+    min-height: 198px !important;
+    padding: 14px 16px 18px !important;
+  }
+
+  .small-card .thumb {
+    height: 76px !important;
+    margin-bottom: 14px !important;
+    border-radius: 15px !important;
+  }
+
+  .small-card h3 {
+    font-size: 1.38rem !important;
+    line-height: 1.1 !important;
+  }
+
+  .small-card p {
+    margin-top: 9px !important;
+    font-size: .92rem !important;
+    line-height: 1.42 !important;
+  }
+
+  .card-cta {
+    right: 14px !important;
+    bottom: 14px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .side-column {
+    grid-column: 3 !important;
+    grid-row: auto !important;
+    gap: 22px !important;
+    align-content: start !important;
+    height: 100% !important;
+  }
+
+  .side-card {
+    padding: 18px !important;
+  }
+
+  .quick-list {
+    gap: 12px !important;
+  }
+
+  .quick-list li {
+    grid-template-columns: 54px 1fr auto !important;
+    gap: 11px !important;
+    padding-bottom: 11px !important;
+  }
+
+  .mini-thumb {
+    height: 48px !important;
+  }
+
+  .quick-list strong {
+    font-size: .94rem !important;
+    line-height: 1.28 !important;
+  }
+
+  .quick-list span {
+    font-size: .82rem !important;
+    line-height: 1.32 !important;
+  }
+
+  .side-card.stats-card .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .side-card.stats-card .stat-tile {
+    min-height: 92px !important;
+  }
+
+  @media (max-width: 1480px) {
+    .main-grid {
+      grid-template-columns: minmax(390px, 1.05fr) minmax(480px, 1.35fr) minmax(280px, .82fr) !important;
+      gap: 20px !important;
+    }
+
+    .cards-grid {
+      gap: 20px !important;
+    }
+
+    .featured-hud-title {
+      font-size: clamp(2.15rem, 2.75vw, 3rem) !important;
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .main-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+      gap: 22px !important;
+    }
+
+    .featured-hud-card {
+      grid-column: 1 / -1 !important;
+    }
+
+    .cards-grid {
+      grid-column: 1 / -1 !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .side-column {
+      grid-column: 1 / -1 !important;
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .main-grid,
+    .cards-grid,
+    .side-column {
+      grid-template-columns: 1fr !important;
+      gap: 18px !important;
+    }
+
+    .featured-hud-inner {
+      padding: 18px 16px 18px !important;
+    }
+
+    .featured-hud-meta {
+      left: 22px !important;
+      right: 22px !important;
+      top: 22px !important;
+    }
+
+    .featured-hud-title {
+      max-width: 100% !important;
+      font-size: 2.1rem !important;
+    }
+
+    .featured-hud-body,
+    .featured-hud-footer {
+      padding-inline: 2px !important;
+      margin-inline: 22px !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-hero-rebuild-v77">
+  :root {
+    --bg-base: #040915;
+    --bg-base-rgb: 4, 9, 21;
+    --bg-panel-rgb: 7, 13, 28;
+  }
+
+  html,
+  body {
+    background: var(--bg-base) !important;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 16% 0%, rgba(83, 125, 255, .10), transparent 28rem),
+      radial-gradient(circle at 82% 2%, rgba(160, 92, 255, .09), transparent 30rem),
+      linear-gradient(180deg, var(--bg-base) 0%, #030711 100%) !important;
+  }
+
+  .page-shell {
+    background: var(--bg-base) !important;
+    border-color: rgba(108, 150, 255, .16) !important;
+    padding-top: 10px !important;
+    overflow: visible !important;
+  }
+
+  .page-shell::before {
+    content: "" !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 0 0 auto 0 !important;
+    height: 560px !important;
+    pointer-events: none !important;
+    background:
+      radial-gradient(circle at 73% 28%, rgba(85, 176, 255, .13), transparent 23rem),
+      radial-gradient(circle at 84% 24%, rgba(188, 91, 255, .08), transparent 18rem),
+      linear-gradient(to bottom, rgba(var(--bg-base-rgb), .02) 0%, rgba(var(--bg-base-rgb), .10) 46%, var(--bg-base) 100%) !important;
+    opacity: 1 !important;
+  }
+
+  .page-shell::after {
+    z-index: 0 !important;
+  }
+
+  header.topbar,
+  .hero,
+  .main-grid,
+  .bottom-grid,
+  .topics-ribbon,
+  nav.left-index {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  header.topbar {
+    margin-bottom: 0 !important;
+    padding-bottom: 6px !important;
+    background: transparent !important;
+    border-bottom: 1px solid rgba(117, 164, 255, .045) !important;
+  }
+
+  .brand-mark,
+  .mini-action,
+  .subscribe-btn,
+  nav.left-index {
+    background: linear-gradient(180deg, rgba(var(--bg-panel-rgb), .50), rgba(var(--bg-base-rgb), .28)) !important;
+    backdrop-filter: blur(14px) !important;
+  }
+
+  .subscribe-btn {
+    background: linear-gradient(90deg, rgba(68, 219, 255, .88), rgba(91, 156, 255, .84) 24%, rgba(126, 125, 255, .90) 100%) !important;
+  }
+
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr) !important;
+    gap: 24px !important;
+    min-height: 430px !important;
+    padding: 0 28px 18px 78px !important;
+    margin-top: -82px !important;
+    align-items: center !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .hero::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: -8px 0 -6px 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background:
+      radial-gradient(ellipse at 75% 36%, rgba(90, 190, 255, .14), transparent 23rem),
+      radial-gradient(ellipse at 85% 30%, rgba(192, 96, 255, .09), transparent 17rem),
+      linear-gradient(to right,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .98) 18%,
+        rgba(var(--bg-base-rgb), .88) 36%,
+        rgba(var(--bg-base-rgb), .58) 51%,
+        rgba(var(--bg-base-rgb), .22) 63%,
+        rgba(var(--bg-base-rgb), .16) 72%,
+        rgba(var(--bg-base-rgb), .34) 84%,
+        rgba(var(--bg-base-rgb), .74) 95%,
+        var(--bg-base) 100%) !important;
+    opacity: .9 !important;
+  }
+
+  .hero::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: -1px !important;
+    height: 22% !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background: linear-gradient(to bottom, rgba(var(--bg-base-rgb), 0) 0%, rgba(var(--bg-base-rgb), .12) 48%, var(--bg-base) 100%) !important;
+    opacity: .9 !important;
+  }
+
+  .hero-copy {
+    width: 100% !important;
+    max-width: 760px !important;
+    padding: 0 0 0 8px !important;
+    margin: 0 !important;
+    transform: translateY(18px) !important;
+    align-self: center !important;
+    position: relative !important;
+    z-index: 30 !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+
+  .hero-copy h1 {
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 31 !important;
+    overflow: visible !important;
+    line-height: .97 !important;
+    text-shadow: 0 2px 16px rgba(0,0,0,.55), 0 0 28px rgba(104,164,255,.13) !important;
+  }
+
+  .hero-copy p,
+  .hero-ctas {
+    position: relative !important;
+    z-index: 31 !important;
+  }
+
+  .hero-visual {
+    position: relative !important;
+    min-height: 430px !important;
+    height: 430px !important;
+    margin: 0 !important;
+    transform: translateY(16px) !important;
+    align-self: center !important;
+    z-index: 1 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+  }
+
+  .hero-visual::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .hero-portrait {
+    position: absolute !important;
+    inset: -10% -5% -12% -18% !important;
+    z-index: 1 !important;
+    background-image: url('hero-brain-portrait.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    filter: brightness(1.16) saturate(1.18) contrast(1.08) !important;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,.10) 6%, rgba(0,0,0,.46) 15%, rgba(0,0,0,.86) 24%, #000 34%, #000 80%, rgba(0,0,0,.76) 90%, rgba(0,0,0,.30) 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.44) 8%, #000 18%, #000 84%, rgba(0,0,0,.50) 94%, transparent 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0,0,0,.10) 6%, rgba(0,0,0,.46) 15%, rgba(0,0,0,.86) 24%, #000 34%, #000 80%, rgba(0,0,0,.76) 90%, rgba(0,0,0,.30) 97%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.44) 8%, #000 18%, #000 84%, rgba(0,0,0,.50) 94%, transparent 100%) !important;
+    mask-composite: intersect !important;
+  }
+
+  .hero-portrait::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+    background:
+      linear-gradient(to right,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .88) 7%,
+        rgba(var(--bg-base-rgb), .58) 15%,
+        rgba(var(--bg-base-rgb), .24) 25%,
+        rgba(var(--bg-base-rgb), .05) 39%,
+        rgba(var(--bg-base-rgb), 0) 60%,
+        rgba(var(--bg-base-rgb), .08) 76%,
+        rgba(var(--bg-base-rgb), .36) 88%,
+        rgba(var(--bg-base-rgb), .72) 96%,
+        var(--bg-base) 100%),
+      linear-gradient(to bottom,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .34) 9%,
+        rgba(var(--bg-base-rgb), .03) 21%,
+        rgba(var(--bg-base-rgb), 0) 62%,
+        rgba(var(--bg-base-rgb), .16) 82%,
+        rgba(var(--bg-base-rgb), .54) 94%,
+        var(--bg-base) 100%) !important;
+    opacity: .72 !important;
+  }
+
+  .hero-portrait::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 3 !important;
+    pointer-events: none !important;
+    background:
+      radial-gradient(circle at 72% 30%, rgba(118, 217, 255, .18), transparent 14rem),
+      radial-gradient(circle at 78% 28%, rgba(211, 108, 255, .14), transparent 13rem),
+      radial-gradient(circle at 59% 57%, rgba(90, 154, 255, .11), transparent 18rem) !important;
+    mix-blend-mode: screen !important;
+    opacity: .82 !important;
+  }
+
+  .main-grid {
+    margin-top: -6px !important;
+  }
+
+  @media (max-width: 1024px) {
+    .hero {
+      grid-template-columns: 1fr !important;
+      padding: 0 18px 12px !important;
+      margin-top: -20px !important;
+      min-height: auto !important;
+    }
+
+    .hero-copy {
+      max-width: 100% !important;
+      transform: none !important;
+      padding-top: 0 !important;
+    }
+
+    .hero-visual {
+      height: 300px !important;
+      min-height: 300px !important;
+      transform: none !important;
+    }
+
+    .hero-portrait {
+      inset: -5% -4% -8% -4% !important;
+      background-position: center center !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-hero-final-position-v78">
+  /* v78: shift the complete hero scene upward and remove remaining horizontal image-edge impression. */
+  .page-shell {
+    padding-top: 6px !important;
+  }
+
+  header.topbar {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .hero {
+    margin-top: -104px !important;
+    padding-top: 0 !important;
+    padding-bottom: 10px !important;
+    min-height: 402px !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+
+  .hero-copy {
+    transform: translateY(-28px) !important;
+    padding-top: 0 !important;
+    align-self: center !important;
+    z-index: 40 !important;
+    overflow: visible !important;
+  }
+
+  .hero-copy h1,
+  .hero-copy p,
+  .hero-ctas {
+    position: relative !important;
+    z-index: 41 !important;
+    overflow: visible !important;
+  }
+
+  .hero::before {
+    inset: -34px 0 -12px 0 !important;
+    z-index: 0 !important;
+    background:
+      radial-gradient(ellipse at 76% 28%, rgba(90, 190, 255, .15), transparent 24rem),
+      radial-gradient(ellipse at 86% 24%, rgba(192, 96, 255, .10), transparent 18rem),
+      linear-gradient(to right,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .98) 18%,
+        rgba(var(--bg-base-rgb), .88) 36%,
+        rgba(var(--bg-base-rgb), .56) 50%,
+        rgba(var(--bg-base-rgb), .22) 62%,
+        rgba(var(--bg-base-rgb), .14) 72%,
+        rgba(var(--bg-base-rgb), .34) 85%,
+        rgba(var(--bg-base-rgb), .74) 95%,
+        var(--bg-base) 100%) !important;
+    opacity: .92 !important;
+  }
+
+  .hero::after {
+    height: 18% !important;
+    opacity: .88 !important;
+  }
+
+  .hero-visual {
+    height: 430px !important;
+    min-height: 430px !important;
+    transform: translateY(-34px) !important;
+    align-self: center !important;
+    z-index: 1 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .hero-visual::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .hero-portrait {
+    inset: -24% -5% -10% -18% !important;
+    background-size: cover !important;
+    background-position: center 42% !important;
+    filter: brightness(1.14) saturate(1.16) contrast(1.07) !important;
+    -webkit-mask-image:
+      linear-gradient(to right,
+        transparent 0%,
+        rgba(0,0,0,.08) 6%,
+        rgba(0,0,0,.44) 15%,
+        rgba(0,0,0,.88) 25%,
+        #000 34%,
+        #000 80%,
+        rgba(0,0,0,.78) 90%,
+        rgba(0,0,0,.30) 97%,
+        transparent 100%),
+      linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0,0,0,.18) 5%,
+        rgba(0,0,0,.72) 12%,
+        #000 22%,
+        #000 84%,
+        rgba(0,0,0,.50) 94%,
+        transparent 100%) !important;
+    -webkit-mask-composite: source-in !important;
+    mask-image:
+      linear-gradient(to right,
+        transparent 0%,
+        rgba(0,0,0,.08) 6%,
+        rgba(0,0,0,.44) 15%,
+        rgba(0,0,0,.88) 25%,
+        #000 34%,
+        #000 80%,
+        rgba(0,0,0,.78) 90%,
+        rgba(0,0,0,.30) 97%,
+        transparent 100%),
+      linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0,0,0,.18) 5%,
+        rgba(0,0,0,.72) 12%,
+        #000 22%,
+        #000 84%,
+        rgba(0,0,0,.50) 94%,
+        transparent 100%) !important;
+    mask-composite: intersect !important;
+  }
+
+  .hero-portrait::before {
+    background:
+      linear-gradient(to right,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .86) 7%,
+        rgba(var(--bg-base-rgb), .56) 16%,
+        rgba(var(--bg-base-rgb), .20) 28%,
+        rgba(var(--bg-base-rgb), .04) 42%,
+        rgba(var(--bg-base-rgb), 0) 62%,
+        rgba(var(--bg-base-rgb), .08) 76%,
+        rgba(var(--bg-base-rgb), .36) 88%,
+        rgba(var(--bg-base-rgb), .72) 96%,
+        var(--bg-base) 100%),
+      linear-gradient(to bottom,
+        var(--bg-base) 0%,
+        rgba(var(--bg-base-rgb), .42) 7%,
+        rgba(var(--bg-base-rgb), .10) 17%,
+        rgba(var(--bg-base-rgb), 0) 34%,
+        rgba(var(--bg-base-rgb), 0) 66%,
+        rgba(var(--bg-base-rgb), .16) 84%,
+        rgba(var(--bg-base-rgb), .54) 94%,
+        var(--bg-base) 100%) !important;
+    opacity: .64 !important;
+  }
+
+  .main-grid {
+    margin-top: -22px !important;
+  }
+
+  @media (max-width: 1024px) {
+    .hero {
+      margin-top: -22px !important;
+      padding-inline: 18px !important;
+    }
+    .hero-copy,
+    .hero-visual {
+      transform: none !important;
+    }
+    .hero-visual {
+      height: 300px !important;
+      min-height: 300px !important;
+    }
+    .main-grid {
+      margin-top: 0 !important;
+    }
+  }
+</style>
+
+
+
+<style id="ai-life-articles-scroll-v83">
+  /* v83: scrollovatelný blok článků + bezpečný horní prostor, aby první řada karet nebyla oříznutá. */
+  :root {
+    --article-card-height: 224px;
+    --article-card-gap: 22px;
+    --article-card-safe-top: 18px;
+    --article-card-safe-bottom: 8px;
+  }
+
+  @media (min-width: 1221px) {
+    .main-grid {
+      grid-template-columns: minmax(400px, 1.06fr) minmax(560px, 1.46fr) minmax(288px, .72fr) !important;
+      gap: 30px !important;
+      align-items: start !important;
+    }
+
+    .cards-grid {
+      position: relative !important;
+      max-height: calc((var(--article-card-height) * 3) + (var(--article-card-gap) * 2) + var(--article-card-safe-top) + var(--article-card-safe-bottom) + 4px) !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding-top: var(--article-card-safe-top) !important;
+      padding-right: 16px !important;
+      margin-right: -6px !important;
+      padding-bottom: var(--article-card-safe-bottom) !important;
+      align-content: start !important;
+      scroll-padding: var(--article-card-safe-top) 14px var(--article-card-safe-bottom) 14px !important;
+      overscroll-behavior: contain !important;
+      scrollbar-width: thin !important;
+      scrollbar-color: rgba(93, 205, 255, .78) rgba(10, 18, 36, .56) !important;
+      isolation: isolate !important;
+    }
+
+    .cards-grid::before,
+    .cards-grid::after {
+      content: "" !important;
+      position: absolute !important;
+      left: 0 !important;
+      right: 16px !important;
+      height: 18px !important;
+      pointer-events: none !important;
+      z-index: 5 !important;
+    }
+
+    .cards-grid::before {
+      top: 0 !important;
+      height: 10px !important;
+      background: linear-gradient(to bottom, rgba(var(--bg-base-rgb), .38), rgba(var(--bg-base-rgb), 0)) !important;
+    }
+
+    .cards-grid::after {
+      bottom: 0 !important;
+      background: linear-gradient(to top, rgba(var(--bg-base-rgb), .96), rgba(var(--bg-base-rgb), 0)) !important;
+    }
+
+    .cards-grid::-webkit-scrollbar {
+      width: 10px !important;
+    }
+
+    .cards-grid::-webkit-scrollbar-track {
+      background:
+        linear-gradient(180deg, rgba(8, 16, 34, .72), rgba(5, 10, 22, .86)) !important;
+      border: 1px solid rgba(112, 154, 255, .12) !important;
+      border-radius: 999px !important;
+      box-shadow: inset 0 0 18px rgba(52, 131, 255, .08) !important;
+    }
+
+    .cards-grid::-webkit-scrollbar-thumb {
+      border-radius: 999px !important;
+      background:
+        linear-gradient(180deg, rgba(105, 226, 255, .92), rgba(106, 143, 255, .82) 52%, rgba(154, 115, 255, .80)) !important;
+      border: 2px solid rgba(6, 12, 25, .98) !important;
+      box-shadow: 0 0 14px rgba(93, 205, 255, .34) !important;
+    }
+
+    .cards-grid::-webkit-scrollbar-thumb:hover {
+      background:
+        linear-gradient(180deg, rgba(132, 237, 255, .96), rgba(126, 166, 255, .90) 52%, rgba(177, 132, 255, .88)) !important;
+    }
+
+    .small-card {
+      min-height: var(--article-card-height) !important;
+    }
+
+    .side-column {
+      transform: translateX(10px) !important;
+      max-width: 100% !important;
+    }
+
+    .side-card {
+      border-color: rgba(112, 154, 255, .20) !important;
+    }
+  }
+
+  @media (max-width: 1480px) and (min-width: 1221px) {
+    .main-grid {
+      grid-template-columns: minmax(370px, 1.02fr) minmax(520px, 1.42fr) minmax(276px, .74fr) !important;
+      gap: 28px !important;
+    }
+
+    .cards-grid {
+      --article-card-gap: 20px;
+      padding-right: 14px !important;
+      margin-right: -4px !important;
+    }
+
+    .side-column {
+      transform: translateX(6px) !important;
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .cards-grid {
+      max-height: none !important;
+      overflow: visible !important;
+      padding-top: 0 !important;
+      padding-right: 0 !important;
+      padding-bottom: 0 !important;
+      margin-right: 0 !important;
+      scrollbar-width: auto !important;
+    }
+
+    .cards-grid::before,
+    .cards-grid::after {
+      content: none !important;
+      display: none !important;
+    }
+
+    .side-column {
+      transform: none !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-card-premium-v84">
+  /* v84: kultivovanější premium vzhled karet – ambientní robotická ruka, čistá hierarchie a čitelný sekční display. */
+  @media (min-width: 1221px) {
+    .cards-grid {
+      gap: 24px !important;
+    }
+
+    .small-card {
+      min-height: 214px !important;
+      padding: 16px 18px 20px !important;
+      border-radius: 26px !important;
+      border-color: rgba(106, 142, 255, 0.16) !important;
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.78), rgba(4, 8, 18, 0.92)) !important;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255,255,255,.035),
+        0 0 0 1px rgba(96, 136, 255, .08) !important;
+    }
+
+    .small-card .thumb {
+      height: 92px !important;
+      margin-bottom: 18px !important;
+      border-radius: 18px !important;
+      border: 1px solid rgba(182, 208, 255, 0.16) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.06),
+        inset 0 -24px 40px rgba(5,10,20,.14),
+        0 12px 26px rgba(0,0,0,.18) !important;
+      overflow: hidden !important;
+      isolation: isolate !important;
+    }
+
+    .small-card .thumb::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.065) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 72%, rgba(255,255,255,.03) 100%),
+        linear-gradient(180deg, rgba(5,10,20,.10) 0%, rgba(5,10,20,.18) 34%, rgba(5,10,20,.46) 76%, rgba(5,10,20,.82) 100%),
+        linear-gradient(90deg, rgba(8,14,28,.26) 0%, rgba(8,14,28,.08) 18%, rgba(8,14,28,.04) 52%, rgba(8,14,28,.30) 100%) !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    .thumb.thumb-photo {
+      background-size: 118% auto !important;
+      background-repeat: no-repeat !important;
+    }
+
+    .thumb.thumb-photo-ai {
+      background-position: 50% 50% !important;
+    }
+
+    .thumb.thumb-photo-expert {
+      background-position: 50% 50% !important;
+    }
+
+    .thumb.thumb-photo-tips {
+      background-position: 50% 50% !important;
+    }
+
+    .thumb.thumb-photo::before {
+      position: absolute !important;
+      top: 12px !important;
+      right: 14px !important;
+      min-width: 110px !important;
+      height: 56px !important;
+      padding: 0 14px !important;
+      border-radius: 16px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background:
+        linear-gradient(180deg, rgba(243, 246, 250, 0.92), rgba(229, 235, 241, 0.84)) !important;
+      border: 1px solid rgba(255,255,255,.34) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.56),
+        inset 0 -10px 18px rgba(0,0,0,.05),
+        0 10px 24px rgba(0,0,0,.18) !important;
+      font-family: "PT Sans Narrow", "Roboto Condensed", Inter, sans-serif !important;
+      font-size: 1.18rem !important;
+      line-height: 1 !important;
+      font-weight: 700 !important;
+      letter-spacing: .06em !important;
+      color: #13171d !important;
+      text-transform: uppercase !important;
+      text-shadow: 0 1px 0 rgba(255,255,255,.34) !important;
+      z-index: 2 !important;
+      backdrop-filter: blur(10px) saturate(1.05) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(1.05) !important;
+    }
+
+    .thumb.thumb-photo-ai::before { content: "PRÁCE S AI" !important; }
+    .thumb.thumb-photo-expert::before { content: "ODBORNÉ" !important; }
+    .thumb.thumb-photo-tips::before { content: "TIPY/TRIKY" !important; }
+
+    .small-card .tag,
+    .small-card .reading-time {
+      top: auto !important;
+      bottom: 12px !important;
+      z-index: 3 !important;
+      height: 30px !important;
+      border-radius: 999px !important;
+      backdrop-filter: blur(10px) saturate(1.04) !important;
+      -webkit-backdrop-filter: blur(10px) saturate(1.04) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+    }
+
+    .small-card .tag {
+      left: 12px !important;
+      padding: 0 16px !important;
+      font-size: .84rem !important;
+      letter-spacing: .14em !important;
+      background: linear-gradient(90deg, rgba(120, 107, 255, .74), rgba(97, 146, 255, .56)) !important;
+      color: #eef4ff !important;
+      border-color: rgba(195, 206, 255, .12) !important;
+    }
+
+    .small-card .reading-time {
+      right: 12px !important;
+      padding: 0 14px !important;
+      font-size: .78rem !important;
+      letter-spacing: .14em !important;
+      background: rgba(28, 40, 62, 0.88) !important;
+      color: #d8e7ff !important;
+      border-color: rgba(154, 188, 255, .10) !important;
+    }
+
+    .small-card h3 {
+      font-size: 1.38rem !important;
+      line-height: 1.08 !important;
+      letter-spacing: -.035em !important;
+      max-width: calc(100% - 52px) !important;
+      margin-bottom: 2px !important;
+    }
+
+    .small-card p {
+      margin-top: 10px !important;
+      max-width: 92% !important;
+      font-size: .98rem !important;
+      line-height: 1.46 !important;
+      color: #9aabce !important;
+    }
+
+    .card-cta {
+      right: 16px !important;
+      bottom: 16px !important;
+      width: 42px !important;
+      height: 42px !important;
+      border-color: rgba(124, 163, 255, 0.16) !important;
+      background: linear-gradient(180deg, rgba(8, 14, 28, 0.88), rgba(6, 11, 21, 0.96)) !important;
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .thumb.thumb-photo::before {
+      content: none !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-card-image-focus-v85">
+  /* v85: maximální důraz na sladěné robotické miniobrazy – bez badge, bez času, bez bílého panelu. */
+  @media (min-width: 1221px) {
+    .small-card .thumb {
+      height: 98px !important;
+      margin-bottom: 18px !important;
+      border-radius: 18px !important;
+      border: 1px solid rgba(176, 204, 255, 0.16) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 10px 24px rgba(0,0,0,.16),
+        0 0 0 1px rgba(110, 150, 255, .06) !important;
+      overflow: hidden !important;
+      isolation: isolate !important;
+    }
+
+    .thumb.thumb-photo {
+      background-size: 108% auto !important;
+      background-repeat: no-repeat !important;
+      position: relative !important;
+    }
+
+    .thumb.thumb-photo-ai,
+    .thumb.thumb-photo-expert,
+    .thumb.thumb-photo-tips {
+      background-position: 50% 50% !important;
+    }
+
+    .thumb.thumb-photo::before {
+      content: none !important;
+      display: none !important;
+    }
+
+    .small-card .thumb::after {
+      content: "" !important;
+      position: absolute !important;
+      inset: 0 !important;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.025) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,0) 78%, rgba(255,255,255,.02) 100%),
+        linear-gradient(90deg, rgba(7, 12, 22, .12) 0%, rgba(7, 12, 22, .03) 16%, rgba(7, 12, 22, .02) 70%, rgba(7, 12, 22, .14) 100%) !important;
+      z-index: 1 !important;
+      pointer-events: none !important;
+    }
+
+    .small-card .tag,
+    .small-card .reading-time {
+      display: none !important;
+      content-visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    .small-card {
+      padding: 16px 18px 20px !important;
+      min-height: 214px !important;
+      border-radius: 26px !important;
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.76), rgba(4, 8, 18, 0.92)) !important;
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255,255,255,.03),
+        0 0 0 1px rgba(92, 132, 255, .08) !important;
+    }
+
+    .small-card h3 {
+      font-size: 1.42rem !important;
+      line-height: 1.08 !important;
+      letter-spacing: -.036em !important;
+      max-width: calc(100% - 52px) !important;
+    }
+
+    .small-card p {
+      margin-top: 10px !important;
+      max-width: 92% !important;
+      font-size: .99rem !important;
+      line-height: 1.46 !important;
+      color: #9caed3 !important;
+    }
+  }
+
+  @media (max-width: 1220px) {
+    .small-card .tag,
+    .small-card .reading-time,
+    .thumb.thumb-photo::before {
+      display: none !important;
+      content: none !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-image-polish-v86">
+  @media (min-width: 1221px) {
+    .thumb.thumb-photo {
+      background-size: 103% auto !important;
+    }
+    .small-card .thumb {
+      border-color: rgba(188, 212, 255, 0.18) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.04),
+        0 10px 22px rgba(0,0,0,.15),
+        0 0 0 1px rgba(110, 150, 255, .05) !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-clean-image-tweak-v87">
+  @media (min-width: 1221px) {
+    .thumb.thumb-photo {
+      background-size: 100% auto !important;
+      background-position: center center !important;
+    }
+    .small-card .thumb {
+      border-color: rgba(180, 206, 255, 0.16) !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-map-reference-v88">
+  /* v88: nahrazení původního mapového schématu přesným referenčním panelem. */
+  .map-card-reference {
+    padding: 0 !important;
+    overflow: hidden !important;
+    grid-column: 1 / -1 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .map-reference-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bottom-grid .stats-card {
+    display: none !important;
+  }
+</style>
+
+
+<style id="ai-life-chamfered-cards-v89">
+  /* v89: jemně zkosené rohy článkových karet, aby nepůsobily měkce zakulaceně. */
+  :root {
+    --article-card-chamfer: 18px;
+    --article-thumb-chamfer: 14px;
+  }
+
+  .small-card {
+    border-radius: 0 !important;
+    clip-path: polygon(
+      0 var(--article-card-chamfer),
+      var(--article-card-chamfer) 0,
+      calc(100% - var(--article-card-chamfer)) 0,
+      100% var(--article-card-chamfer),
+      100% calc(100% - var(--article-card-chamfer)),
+      calc(100% - var(--article-card-chamfer)) 100%,
+      var(--article-card-chamfer) 100%,
+      0 calc(100% - var(--article-card-chamfer))
+    ) !important;
+    overflow: hidden !important;
+  }
+
+  .small-card .thumb {
+    border-radius: 0 !important;
+    clip-path: polygon(
+      0 var(--article-thumb-chamfer),
+      var(--article-thumb-chamfer) 0,
+      calc(100% - var(--article-thumb-chamfer)) 0,
+      100% var(--article-thumb-chamfer),
+      100% calc(100% - var(--article-thumb-chamfer)),
+      calc(100% - var(--article-thumb-chamfer)) 100%,
+      var(--article-thumb-chamfer) 100%,
+      0 calc(100% - var(--article-thumb-chamfer))
+    ) !important;
+  }
+
+  @media (max-width: 1220px) {
+    :root {
+      --article-card-chamfer: 14px;
+      --article-thumb-chamfer: 11px;
+    }
+  }
+</style>
+
+
+<style id="ai-life-featured-card-balance-v90">
+  /* v90: vyvážení hlavní karty – plná výška, CTA u spodní hrany a kultivovaná spodní zóna bez prázdného fialového bloku. */
+  @media (min-width: 1221px) {
+    .featured-hud-card {
+      align-self: stretch !important;
+      background:
+        linear-gradient(135deg, rgba(72, 180, 222, .54), rgba(74, 90, 175, .40) 42%, rgba(151, 88, 212, .42) 74%, rgba(80, 174, 214, .34)) !important;
+      box-shadow:
+        0 0 0 1px rgba(80, 220, 255, .08),
+        0 24px 70px rgba(0, 0, 0, .40),
+        0 0 32px rgba(82, 202, 255, .10),
+        0 0 52px rgba(151, 90, 255, .07) !important;
+    }
+
+    .featured-hud-inner {
+      flex: 1 1 auto !important;
+      min-height: 100% !important;
+      height: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      padding-bottom: 26px !important;
+      background:
+        radial-gradient(circle at 22% 12%, rgba(82, 212, 255, .12), transparent 30%),
+        radial-gradient(circle at 80% 22%, rgba(167, 97, 255, .10), transparent 24%),
+        linear-gradient(180deg, rgba(4, 11, 25, .97) 0%, rgba(5, 10, 20, .95) 48%, rgba(6, 11, 22, .96) 100%) !important;
+    }
+
+    .featured-hud-inner::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      height: 42%;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(6, 11, 22, 0) 0%, rgba(7, 12, 24, .44) 22%, rgba(8, 13, 25, .90) 76%, rgba(9, 14, 26, .98) 100%),
+        radial-gradient(circle at 62% 26%, rgba(182, 103, 255, .18), transparent 34%),
+        radial-gradient(circle at 28% 84%, rgba(91, 224, 255, .12), transparent 26%),
+        linear-gradient(rgba(112, 180, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 180, 255, .035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(255,255,255,.26) 28%, rgba(255,255,255,.92) 100%);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 26px) 100%, 32px 100%, 0 calc(100% - 32px));
+      opacity: .96;
+    }
+
+    .featured-hud-image-wrap {
+      height: 252px !important;
+      margin-bottom: 6px !important;
+    }
+
+    .featured-hud-image-wrap::before {
+      background:
+        linear-gradient(180deg, rgba(2,6,14,.04), rgba(2,6,14,.08) 38%, rgba(2,6,14,.74) 100%),
+        linear-gradient(90deg, rgba(2,6,14,.46), rgba(2,6,14,.04) 42%, rgba(2,6,14,.14) 76%, rgba(2,6,14,.60)) !important;
+    }
+
+    .featured-hud-body {
+      padding-top: 26px !important;
+      flex: 0 0 auto !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    .featured-hud-text {
+      max-width: 88% !important;
+    }
+
+    .featured-hud-footer {
+      margin-top: auto !important;
+      padding-top: 16px !important;
+      position: relative !important;
+      z-index: 2 !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-map-background-v91">
+  /* v91: mapa témat jako background panel, ne jako IMG; levé kreslené tlačítko je reálný button. */
+  .map-card-reference {
+    padding: 0 !important;
+    overflow: hidden !important;
+    grid-column: 1 / -1 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .map-reference-image {
+    display: none !important;
+  }
+
+  .map-reference-surface {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2048 / 824;
+    border-radius: 24px;
+    background: url('mapa-temat-panel.png') center center / cover no-repeat;
+    overflow: hidden;
+  }
+
+  .map-reference-button {
+    position: absolute;
+    left: 1.9%;
+    top: 50.9%;
+    width: 5.9%;
+    height: 15.2%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 18px;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    z-index: 2;
+  }
+
+  .map-reference-button:focus-visible {
+    outline: 2px solid rgba(100, 210, 255, 0.95);
+    outline-offset: -2px;
+    box-shadow: 0 0 0 4px rgba(100, 210, 255, 0.18), 0 0 24px rgba(100, 210, 255, 0.28);
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bottom-grid .stats-card {
+    display: none !important;
+  }
+</style>
+
+
+<style id="ai-life-map-background-v92-final">
+  #mapa .map-card-reference {
+    padding: 0 !important;
+    overflow: hidden !important;
+    grid-column: 1 / -1 !important;
+    background-image: url('mapa-temat-panel.png') !important;
+    background-position: center center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 24px !important;
+    aspect-ratio: 2048 / 824 !important;
+    position: relative !important;
+  }
+
+  #mapa .map-reference-surface {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    border-radius: inherit !important;
+    overflow: hidden !important;
+  }
+
+  #mapa .map-reference-image,
+  #mapa img.map-reference-image,
+  #mapa .map-card-reference > img {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #mapa .map-reference-button {
+    position: absolute !important;
+    left: 1.9% !important;
+    top: 50.9% !important;
+    width: 5.9% !important;
+    height: 15.2% !important;
+    transform: translateY(-50%) !important;
+    border: 1px solid transparent !important;
+    border-radius: 18px !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    z-index: 5 !important;
+    transition: box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+  }
+
+  #mapa .map-reference-button:hover {
+    border-color: rgba(92, 205, 255, 0.26) !important;
+    background: rgba(80, 190, 255, 0.035) !important;
+    box-shadow: 0 0 22px rgba(92, 205, 255, 0.18), inset 0 0 18px rgba(92, 205, 255, 0.06) !important;
+  }
+
+  #mapa .map-reference-button:focus-visible {
+    outline: 2px solid rgba(100, 210, 255, 0.95) !important;
+    outline-offset: -2px !important;
+    box-shadow: 0 0 0 4px rgba(100, 210, 255, 0.18), 0 0 24px rgba(100, 210, 255, 0.28) !important;
+  }
+
+  #mapa.bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #mapa.bottom-grid > .stats-card {
+    display: none !important;
+  }
+</style>
+
+
+<style id="ai-life-map-background-v93-fix">
+  /* v93: definitivní oprava mapy témat – bez ořezu, stále jako background, s funkčním tlačítkem. */
+  #mapa.bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  #mapa.bottom-grid > .stats-card {
+    display: none !important;
+  }
+
+  #mapa .map-card-reference {
+    grid-column: 1 / -1 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  #mapa .map-reference-image,
+  #mapa img.map-reference-image,
+  #mapa .map-card-reference > img {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #mapa .map-reference-surface {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 2048 / 824 !important;
+    min-height: 0 !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    background-color: transparent !important;
+    background-image: url('mapa-temat-panel.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: left top !important;
+    background-size: 100% 100% !important;
+  }
+
+  #mapa .map-card-reference {
+    aspect-ratio: auto !important;
+  }
+
+  #mapa .map-reference-button {
+    position: absolute !important;
+    left: 2.12% !important;
+    top: 50.5% !important;
+    width: 5.55% !important;
+    height: 15.6% !important;
+    transform: translateY(-50%) !important;
+    border: 1px solid transparent !important;
+    border-radius: 18px !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    z-index: 5 !important;
+    transition: box-shadow .18s ease, border-color .18s ease, background-color .18s ease, transform .18s ease !important;
+  }
+
+  #mapa .map-reference-button:hover {
+    border-color: rgba(92, 205, 255, 0.28) !important;
+    background: rgba(80, 190, 255, 0.04) !important;
+    box-shadow: 0 0 22px rgba(92, 205, 255, 0.18), inset 0 0 18px rgba(92, 205, 255, 0.06) !important;
+  }
+
+  #mapa .map-reference-button:active {
+    transform: translateY(-50%) scale(.985) !important;
+  }
+
+  #mapa .map-reference-button:focus-visible {
+    outline: 2px solid rgba(100, 210, 255, 0.95) !important;
+    outline-offset: -2px !important;
+    box-shadow: 0 0 0 4px rgba(100, 210, 255, 0.18), 0 0 24px rgba(100, 210, 255, 0.28) !important;
+  }
+</style>
+
+
+<style id="ai-life-map-refine-v94">
+  /* v94: mapa je vizuálně méně vertikálně natažená a má skutečné viditelné tlačítko. */
+  #mapa .map-card-reference {
+    overflow: hidden !important;
+  }
+
+  #mapa .map-reference-surface {
+    position: relative !important;
+    width: 100% !important;
+    aspect-ratio: 2048 / 824 !important;
+    background: transparent !important;
+    overflow: hidden !important;
+    border-radius: 24px !important;
+    isolation: isolate !important;
+  }
+
+  /* Mapa zůstává backgroundem, ale je jemně komprimovaná vertikálně, aby nepůsobila nataženě. */
+  #mapa .map-reference-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('mapa-temat-panel.png');
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 100% 100%;
+    transform: scaleY(0.955);
+    transform-origin: center center;
+    z-index: 0;
+  }
+
+  /* Vypneme starší background na samotném surface, aby se nevykresloval dvakrát. */
+  #mapa .map-reference-surface {
+    background-image: none !important;
+  }
+
+  /* Skutečné tlačítko překryje původně nakreslenou ikonku a nahradí ji reálným UI prvkem. */
+  #mapa .map-reference-button {
+    left: 2.52% !important;
+    top: 56.2% !important;
+    width: 4.7% !important;
+    height: 18.8% !important;
+    transform: translateY(-50%) !important;
+    z-index: 4 !important;
+    border: 1px solid rgba(81, 190, 255, 0.62) !important;
+    border-radius: 20px !important;
+    background:
+      linear-gradient(180deg, rgba(4, 12, 26, 0.92), rgba(4, 10, 22, 0.86)) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.05),
+      0 0 0 1px rgba(78, 180, 255, .08),
+      0 0 22px rgba(72, 183, 255, .22) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+  }
+
+  #mapa .map-reference-button::before {
+    content: "→";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #70cfff;
+    font-size: clamp(1.85rem, 2.2vw, 2.6rem);
+    font-weight: 500;
+    text-shadow: 0 0 14px rgba(96, 212, 255, .42);
+  }
+
+  #mapa .map-reference-button:hover {
+    border-color: rgba(103, 212, 255, 0.88) !important;
+    background: linear-gradient(180deg, rgba(6, 16, 34, 0.94), rgba(7, 13, 28, 0.90)) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.06),
+      0 0 0 1px rgba(90, 197, 255, .12),
+      0 0 26px rgba(77, 196, 255, .34) !important;
+  }
+
+  #mapa .map-reference-button:focus-visible {
+    outline: 2px solid rgba(122, 224, 255, 0.98) !important;
+    outline-offset: -2px !important;
+    box-shadow:
+      0 0 0 4px rgba(100, 210, 255, 0.16),
+      0 0 30px rgba(100, 210, 255, 0.28) !important;
+  }
+
+  @media (max-width: 980px) {
+    #mapa .map-reference-button {
+      border-radius: 16px !important;
+    }
+    #mapa .map-reference-button::before {
+      font-size: 1.6rem !important;
+    }
+  }
+</style>
+
+
+
+
+<style id="ai-life-quick-thoughts-modal-v96">
+  /* v96: stabilní plovoucí panel místo přesouvání původní karty v layoutu. */
+  body.quick-thoughts-open {
+    overflow: hidden !important;
+  }
+
+  .quick-thoughts-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9000 !important;
+    background:
+      radial-gradient(circle at 74% 18%, rgba(86, 126, 255, .12), transparent 26%),
+      rgba(1, 4, 10, .82) !important;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+
+  body.quick-thoughts-open .quick-thoughts-backdrop {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .quick-thoughts-modal {
+    position: fixed !important;
+    top: clamp(52px, 7vh, 88px) !important;
+    right: max(28px, calc((100vw - min(1620px, calc(100vw - 32px))) / 2 + 36px)) !important;
+    width: min(600px, calc(100vw - 56px)) !important;
+    max-height: min(780px, calc(100vh - 104px)) !important;
+    z-index: 9010 !important;
+    padding: 28px 30px 30px !important;
+    border: 1px solid rgba(120, 190, 255, .34) !important;
+    border-radius: 28px !important;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(88, 190, 255, .12), transparent 28%),
+      radial-gradient(circle at 90% 22%, rgba(149, 104, 255, .14), transparent 30%),
+      linear-gradient(180deg, rgba(8, 14, 29, .98), rgba(4, 9, 20, .99)) !important;
+    box-shadow:
+      0 34px 110px rgba(0, 0, 0, .78),
+      0 0 0 1px rgba(120, 190, 255, .16),
+      0 0 58px rgba(82, 190, 255, .16),
+      inset 0 1px 0 rgba(255,255,255,.05) !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(18px, 8px, 0) scale(.965);
+    transition:
+      opacity .28s ease,
+      visibility .28s ease,
+      transform .34s cubic-bezier(.2,.82,.22,1);
+  }
+
+  body.quick-thoughts-open .quick-thoughts-modal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+
+  .quick-thoughts-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .quick-thoughts-modal h4 {
+    margin: 0;
+    font-size: 1.34rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #e7efff;
+  }
+
+  .quick-thoughts-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: 1px solid rgba(120, 190, 255, .22);
+    background: linear-gradient(180deg, rgba(8, 14, 28, .94), rgba(5, 10, 20, .98));
+    color: #9fd6ff;
+    font-size: 1.45rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  }
+
+  .quick-thoughts-close:hover {
+    border-color: rgba(120, 210, 255, .46);
+    box-shadow: 0 0 22px rgba(92, 205, 255, .16), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+
+  .quick-thoughts-modal-list {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 0 0;
+    display: grid;
+    gap: 16px;
+    max-height: calc(min(780px, 100vh - 104px) - 104px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(92, 205, 255, .76) rgba(10, 18, 36, .52);
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgba(9, 18, 36, .58);
+    border: 1px solid rgba(114, 154, 255, .10);
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(102, 222, 255, .90), rgba(118, 138, 255, .78));
+    border: 2px solid rgba(6, 12, 25, .96);
+    box-shadow: 0 0 12px rgba(92, 205, 255, .26);
+  }
+
+  .quick-thoughts-modal-list li {
+    display: grid;
+    grid-template-columns: 68px 1fr auto;
+    gap: 15px;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(125, 163, 255, 0.11);
+  }
+
+  .quick-thoughts-modal-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .quick-thoughts-modal-list .mini-thumb {
+    height: 56px;
+    border-radius: 14px;
+    border: 1px solid rgba(114, 154, 255, 0.14);
+    background: linear-gradient(135deg, rgba(8, 17, 37, 0.94), rgba(6, 10, 20, 0.92));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quick-thoughts-modal-list .mini-thumb::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(99, 172, 255, 0.30), transparent 25%);
+  }
+
+  .quick-thoughts-modal-list strong {
+    display: block;
+    font-size: 1.08rem;
+    line-height: 1.34;
+    color: #edf4ff;
+  }
+
+  .quick-thoughts-modal-list span {
+    display: block;
+    margin-top: 5px;
+    color: #9caed3;
+    font-size: .94rem;
+    line-height: 1.38;
+  }
+
+  .quick-thoughts-modal-list time {
+    color: #9bb3de;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Vypne původní pokus z v95, aby nepřekážel. */
+  body.quick-thoughts-open .quick-thoughts-card {
+    position: relative !important;
+    z-index: auto !important;
+    top: auto !important;
+    right: auto !important;
+    width: auto !important;
+    max-height: none !important;
+    transform: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-extra {
+    display: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+
+  @media (max-width: 760px) {
+    .quick-thoughts-modal {
+      inset: 18px !important;
+      width: auto !important;
+      max-height: calc(100vh - 36px) !important;
+      padding: 22px !important;
+      transform: translate3d(0, 14px, 0) scale(.98);
+    }
+
+    .quick-thoughts-modal-list {
+      max-height: calc(100vh - 142px);
+    }
+
+    .quick-thoughts-modal-list li {
+      grid-template-columns: 54px 1fr;
+    }
+
+    .quick-thoughts-modal-list time {
+      grid-column: 2;
+    }
+  }
+</style>
+
+
+<style id="ai-life-quick-thoughts-scrollbar-v97">
+  /* v97: bez časů, s viditelným posuvníkem v rozšířeném panelu. */
+
+  /* Původní kompaktní karta bez časových údajů. */
+  .quick-thoughts-card .quick-list li {
+    grid-template-columns: 68px 1fr !important;
+  }
+
+  .quick-thoughts-card .quick-list time {
+    display: none !important;
+  }
+
+  /* Rozšířený modal panel – vždy připravený na scroll. */
+  .quick-thoughts-modal {
+    width: min(620px, calc(100vw - 56px)) !important;
+    max-height: min(760px, calc(100vh - 104px)) !important;
+  }
+
+  .quick-thoughts-modal-list {
+    max-height: 520px !important;
+    min-height: 520px !important;
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    padding-right: 12px !important;
+    scrollbar-gutter: stable !important;
+  }
+
+  .quick-thoughts-modal-list li {
+    grid-template-columns: 68px 1fr !important;
+    gap: 15px !important;
+    align-items: center !important;
+  }
+
+  .quick-thoughts-modal-list time {
+    display: none !important;
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar {
+    width: 10px !important;
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar-track {
+    border-radius: 999px !important;
+    background: rgba(10, 18, 36, .62) !important;
+    border: 1px solid rgba(114, 154, 255, .10) !important;
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar-thumb {
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, rgba(102, 222, 255, .92), rgba(118, 138, 255, .82)) !important;
+    border: 2px solid rgba(6, 12, 25, .96) !important;
+    box-shadow: 0 0 14px rgba(92, 205, 255, .28) !important;
+  }
+
+  .quick-thoughts-modal-list::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(118, 232, 255, .96), rgba(128, 150, 255, .88)) !important;
+  }
+
+  @media (max-width: 760px) {
+    .quick-thoughts-modal-list {
+      max-height: calc(100vh - 180px) !important;
+      min-height: 0 !important;
+    }
+
+    .quick-thoughts-card .quick-list li,
+    .quick-thoughts-modal-list li {
+      grid-template-columns: 54px 1fr !important;
+    }
+  }
+</style>
+
+
+
+
+<style id="ai-life-quick-thoughts-no-shift-v99">
+  /* v99: žádný horizontální posun stránky a žádné cuknutí původní karty. */
+
+  html,
+  body {
+    scrollbar-gutter: auto !important;
+  }
+
+  body.quick-thoughts-open {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 0 !important;
+  }
+
+  body.quick-thoughts-open .page-shell {
+    transform: none !important;
+    translate: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .quick-thoughts-card,
+  .quick-thoughts-card *,
+  .quick-thoughts-card *::before,
+  .quick-thoughts-card *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .quick-thoughts-card,
+  body.quick-thoughts-open .quick-thoughts-card,
+  body.quick-thoughts-open .quick-thoughts-card:hover {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    filter: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-extra {
+    display: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+
+  .quick-thoughts-backdrop {
+    z-index: 9000 !important;
+  }
+
+  .quick-thoughts-modal {
+    z-index: 9010 !important;
+    transform: translate3d(0, 10px, 0) !important;
+    transition:
+      opacity .24s ease,
+      visibility .24s ease,
+      transform .30s cubic-bezier(.2,.82,.22,1) !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-modal {
+    transform: translate3d(0, 0, 0) !important;
+  }
+</style>
+
+
+<style id="ai-life-quick-thoughts-clean-v100">
+  /* v100: původní karta drží jen 3 položky, rozšířený seznam žije jen v modalu. */
+
+  /* V kompaktní kartě nikdy neukazovat rozšířené položky. */
+  .quick-thoughts-card .quick-extra {
+    display: none !important;
+  }
+
+  .quick-thoughts-card .quick-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .quick-thoughts-card .quick-list li {
+    grid-template-columns: 68px 1fr !important;
+  }
+
+  .quick-thoughts-card .quick-list time {
+    display: none !important;
+  }
+
+  /* Původní karta musí být při otevření opticky mrtvá, bez přechodů a bez přepočtu. */
+  .quick-thoughts-card,
+  .quick-thoughts-card *,
+  .quick-thoughts-card *::before,
+  .quick-thoughts-card *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: 1 !important;
+    filter: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-extra {
+    display: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-card .quick-list {
+    max-height: none !important;
+    overflow: visible !important;
+    padding-right: 0 !important;
+  }
+
+  /* Modal má být samostatná neprůsvitná vrstva, aby pod ním nepůvodila původní karta. */
+  .quick-thoughts-modal {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(88, 190, 255, .12), transparent 28%),
+      radial-gradient(circle at 90% 22%, rgba(149, 104, 255, .14), transparent 30%),
+      linear-gradient(180deg, rgba(8, 14, 29, .995), rgba(4, 9, 20, 1)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  body.quick-thoughts-open .quick-thoughts-modal {
+    opacity: 1 !important;
+  }
+
+  .quick-thoughts-modal-list {
+    overflow-y: scroll !important;
+    scrollbar-gutter: stable !important;
+  }
+
+  .quick-thoughts-modal-list li {
+    grid-template-columns: 68px 1fr !important;
+  }
+
+  .quick-thoughts-modal-list time {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    .quick-thoughts-card .quick-list li,
+    .quick-thoughts-modal-list li {
+      grid-template-columns: 54px 1fr !important;
+    }
+  }
+</style>
+
+
+<style id="ai-life-quick-thoughts-button-v101">
+  /* v101: kultivované tlačítko ZOBRAZIT VŠE pro kompaktní sekci Krátké myšlenky. */
+  .quick-thoughts-card .side-link.quick-expand-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    min-height: 50px !important;
+    padding: 0 20px !important;
+    margin-top: 18px !important;
+    border: 1px solid rgba(114, 186, 255, 0.30) !important;
+    border-radius: 14px !important;
+    background:
+      linear-gradient(180deg, rgba(10, 18, 36, 0.94), rgba(6, 12, 25, 0.98)) padding-box,
+      linear-gradient(90deg, rgba(87, 216, 255, 0.38), rgba(130, 126, 255, 0.38)) border-box !important;
+    color: #93c9ff !important;
+    font-size: 0.98rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.04),
+      0 0 0 1px rgba(110, 150, 255, .04),
+      0 12px 28px rgba(0, 0, 0, .18),
+      0 0 26px rgba(74, 172, 255, .10) !important;
+    transition:
+      transform .18s ease,
+      border-color .18s ease,
+      box-shadow .18s ease,
+      color .18s ease,
+      background .18s ease !important;
+    cursor: pointer !important;
+  }
+
+  .quick-thoughts-card .side-link.quick-expand-toggle span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.05rem !important;
+    line-height: 1 !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .quick-thoughts-card .side-link.quick-expand-toggle:hover {
+    color: #c7ebff !important;
+    border-color: rgba(124, 208, 255, 0.54) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.06),
+      0 0 0 1px rgba(120, 184, 255, .08),
+      0 16px 34px rgba(0, 0, 0, .24),
+      0 0 34px rgba(86, 198, 255, .16) !important;
+    transform: translateY(-1px) !important;
+  }
+
+  .quick-thoughts-card .side-link.quick-expand-toggle:active {
+    transform: translateY(0) scale(.99) !important;
+  }
+
+  .quick-thoughts-card .side-link.quick-expand-toggle:focus-visible {
+    outline: 2px solid rgba(120, 214, 255, 0.95) !important;
+    outline-offset: 2px !important;
+    box-shadow:
+      0 0 0 4px rgba(94, 194, 255, 0.14),
+      0 0 30px rgba(94, 194, 255, 0.18) !important;
+  }
+
+  @media (max-width: 760px) {
+    .quick-thoughts-card .side-link.quick-expand-toggle {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+  }
+</style>
+
+</head>
+<body>
+  <div class="quick-thoughts-backdrop" aria-hidden="true"></div>
+
+  <section class="quick-thoughts-modal" role="dialog" aria-modal="true" aria-labelledby="quick-thoughts-modal-title" aria-hidden="true">
+    <div class="quick-thoughts-modal-head">
+      <h4 id="quick-thoughts-modal-title">Krátké myšlenky</h4>
+      <button class="quick-thoughts-close" type="button" aria-label="Zavřít krátké myšlenky">×</button>
+    </div>
+    <ul class="quick-thoughts-modal-list">
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>AI nástroje, které používáme každý den</strong>
+          <span>Co už dnes bereme jako samozřejmost.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Bias v datech: neviditelné zkreslení</strong>
+          <span>Malé posuny s velkým dopadem na rozhodování.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Může AI mít hodnoty?</strong>
+          <span>O hranicích mezi výpočtem a etikou.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Když algoritmus doporučuje, ale člověk rozhoduje</strong>
+          <span>Praktická hranice mezi podporou a náhradou úsudku.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Jak poznat užitečný AI nástroj</strong>
+          <span>Signály, že technologie opravdu šetří práci.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Proč AI někdy působí přesvědčivěji než pravdivě</strong>
+          <span>Jazyková jistota ještě není důkaz správnosti.</span>
+        </div>
+      </li>
+      <li>
+        <div class="mini-thumb"></div>
+        <div>
+          <strong>Malé návyky pro bezpečnější práci s AI</strong>
+          <span>Jak si držet kontrolu nad vstupy, výstupy i daty.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M14 14h36v36H14z" rx="10" stroke-width="2.2"/>
+            <path d="M32 15v34M15 32h34" stroke-width="2.2"/>
+            <path d="M22 22c4-3 8-4 10-4 7 0 13 6 13 14s-6 14-13 14c-2 0-6-1-10-4" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="25" r="2.4" stroke-width="2"/>
+            <circle cx="22" cy="32" r="2.4" stroke-width="2"/>
+            <circle cx="24" cy="39" r="2.4" stroke-width="2"/>
+            <circle cx="40" cy="25" r="2.4" stroke-width="2"/>
+            <circle cx="42" cy="32" r="2.4" stroke-width="2"/>
+            <circle cx="40" cy="39" r="2.4" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>AI a život</strong>
+          <span>Blog o umělé inteligenci,<br/>člověku a budoucnosti každodenního života</span>
+        </div>
+      </div>
+
+      <div></div>
+
+      <div class="top-actions">
+        <a class="mini-action" href="#" aria-label="Hledat">
+          <span class="icon">⌕</span>
+          <span>Hledat</span>
+        </a>
+        <a class="mini-action" href="#">
+          <span>Přihlásit se</span>
+        </a>
+        <a class="subscribe-btn" href="#">
+          <span>Odebírat</span>
+          <span>＋</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="left-index" aria-label="Rychlá navigace">
+      <ul>
+        <li><a href="#hero">01</a></li>
+        <li><a href="#tema">02</a></li>
+        <li><a href="#mapa">03</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <h1>AI a život.<br/>Jak budeme žít zítra.</h1>
+        <p>Zkoumáme, jak umělá inteligence proměňuje práci, vzdělávání, zdraví, vztahy i společnost a jak v tom všem zůstáváme lidmi.</p>
+        <div class="hero-ctas">
+          <a class="cta-primary" href="#tema">Objevit články <span>›</span></a>
+          <a class="cta-secondary" href="#mapa">Naše témata <span>▦</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-portrait"></div>
+      </div>
+    </section>
+
+    <section class="main-grid" id="tema">
+      <article class="featured-hud-card">
+        <span class="featured-hud-notch left"></span>
+        <span class="featured-hud-notch right"></span>
+        <span class="featured-hud-scanline top"></span>
+        <span class="featured-hud-scanline bottom"></span>
+        <div class="featured-hud-inner">
+          <div class="featured-hud-meta">
+            <span class="featured-hud-badge">Hlavní téma</span>
+            <span class="featured-hud-time">12 min</span>
+          </div>
+          <div class="featured-hud-image-wrap">
+            <img src="featured-ai-human-touch.png" alt="Robotická ruka otevírá digitální rozhraní umělé inteligence" />
+          </div>
+          <div class="featured-hud-body">
+            <h2 class="featured-hud-title">Člověk a algoritmus:<br/>nová symbióza</h2>
+            <p class="featured-hud-text">Jak se učíme spolupracovat s inteligentními systémy a vytváříme prostředí, kde technologie rozšiřuje lidský potenciál.</p>
+          </div>
+          <div class="featured-hud-footer">
+            <span>12 min čtení · AI a společnost</span>
+            <a class="featured-hud-cta" href="#">Přečíst článek <span>→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="cards-grid">
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-ai">
+            <span class="tag">Práce</span>
+            <span class="reading-time">6 min</span>
+          </div>
+          <h3>AI a práce budoucnosti</h3>
+          <p>Nové role, nové dovednosti a nová realita.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-expert">
+            <span class="tag">Každodenní život</span>
+            <span class="reading-time">9 min</span>
+          </div>
+          <h3>Digitální asistent v&nbsp;každodenním životě</h3>
+          <p>Když AI šetří čas, energii a mentální kapacitu.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-tips">
+            <span class="tag">Vztahy</span>
+            <span class="reading-time">8 min</span>
+          </div>
+          <h3>Algoritmy a vztahy</h3>
+          <p>Když data ovlivňují naše srdce a volby.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-ai">
+            <span class="tag">Vzdělávání</span>
+            <span class="reading-time">10 min</span>
+          </div>
+          <h3>Personalizované vzdělávání</h3>
+          <p>Učení šité na míru každému studentovi.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-expert">
+            <span class="tag">Zdraví</span>
+            <span class="reading-time">11 min</span>
+          </div>
+          <h3>AI ve zdravotnictví</h3>
+          <p>Lepší diagnózy, delší život a lidský přístup.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb thumb-photo thumb-photo-tips">
+            <span class="tag">Etika</span>
+            <span class="reading-time">7 min</span>
+          </div>
+          <h3>Etika autonomních systémů</h3>
+          <p>Kdo nese odpovědnost za rozhodnutí AI?</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb art-study">
+            <span class="tag">Kreativita</span>
+            <span class="reading-time">8 min</span>
+            <svg viewBox="0 0 300 120" fill="none">
+              <path d="M92 78c20-34 40-50 60-48 19 2 31 22 56 18" stroke="#78d8ff" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="110" cy="72" r="18" fill="rgba(120,216,255,.12)" stroke="#78d8ff" stroke-width="3"/>
+              <path d="M150 30v60M120 60h60" stroke="#9b92ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M196 38l26 22-26 22" stroke="#c779ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>AI a lidská kreativita</h3>
+          <p>Kdy technologie pomáhá tvořit a kdy pouze napodobuje.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb art-life">
+            <span class="tag">Soukromí</span>
+            <span class="reading-time">9 min</span>
+            <svg viewBox="0 0 300 120" fill="none">
+              <rect x="92" y="38" width="116" height="58" rx="16" fill="rgba(117,200,255,.12)" stroke="#77c8ff" stroke-width="3"/>
+              <path d="M118 38v-8c0-18 14-30 32-30s32 12 32 30v8" stroke="#9b92ff" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="150" cy="67" r="10" fill="rgba(199,121,255,.22)" stroke="#c779ff" stroke-width="3"/>
+              <path d="M150 77v10" stroke="#c779ff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Soukromí v době algoritmů</h3>
+          <p>Co o nás systémy vědí a proč na tom záleží.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb art-health">
+            <span class="tag">Domácnost</span>
+            <span class="reading-time">6 min</span>
+            <svg viewBox="0 0 300 120" fill="none">
+              <path d="M70 66 150 18l80 48" stroke="#72e3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="62" width="116" height="42" rx="12" fill="rgba(114,227,255,.12)" stroke="#72e3ff" stroke-width="3"/>
+              <circle cx="128" cy="84" r="10" fill="rgba(155,146,255,.18)" stroke="#9b92ff" stroke-width="3"/>
+              <circle cx="172" cy="84" r="10" fill="rgba(155,146,255,.18)" stroke="#9b92ff" stroke-width="3"/>
+              <path d="M128 84h44" stroke="#9b92ff" stroke-width="3"/>
+            </svg>
+          </div>
+          <h3>Chytrá domácnost bez chaosu</h3>
+          <p>Jak AI vstupuje do prostoru, kde žijeme každý den.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+
+        <article class="small-card">
+          <div class="thumb art-work">
+            <span class="tag">Rozhodování</span>
+            <span class="reading-time">12 min</span>
+            <svg viewBox="0 0 300 120" fill="none">
+              <circle cx="150" cy="60" r="38" fill="rgba(116,212,255,.10)" stroke="#74d4ff" stroke-width="3"/>
+              <path d="M150 24v72M114 60h72" stroke="#74d4ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M102 36c-20 12-32 24-32 24s12 12 32 24M198 36c20 12 32 24 32 24s-12 12-32 24" stroke="#b78aff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="150" cy="60" r="8" fill="#74d4ff"/>
+            </svg>
+          </div>
+          <h3>Budoucnost lidského rozhodování</h3>
+          <p>Kde má pomáhat výpočet a kde musí zůstat úsudek.</p>
+          <a class="card-cta" href="#" aria-label="Otevřít článek">→</a>
+        </article>
+      </div>
+
+      <aside class="side-column">
+        <section class="side-card quick-thoughts-card" aria-label="Krátké myšlenky">
+          <h4>Krátké myšlenky</h4>
+          <ul class="quick-list">
+            <li>
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>AI nástroje, které používáme každý den</strong>
+                <span>Co už dnes bereme jako samozřejmost.</span>
+              </div>
+            </li>
+            <li>
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Bias v datech: neviditelné zkreslení</strong>
+                <span>Malé posuny s velkým dopadem na rozhodování.</span>
+              </div>
+            </li>
+            <li>
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Může AI mít hodnoty?</strong>
+                <span>O hranicích mezi výpočtem a etikou.</span>
+              </div>
+            </li>
+            <li class="quick-extra">
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Když algoritmus doporučuje, ale člověk rozhoduje</strong>
+                <span>Praktická hranice mezi podporou a náhradou úsudku.</span>
+              </div>
+            </li>
+            <li class="quick-extra">
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Jak poznat užitečný AI nástroj</strong>
+                <span>Signály, že technologie opravdu šetří práci.</span>
+              </div>
+            </li>
+            <li class="quick-extra">
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Proč AI někdy působí přesvědčivěji než pravdivě</strong>
+                <span>Jazyková jistota ještě není důkaz správnosti.</span>
+              </div>
+            </li>
+            <li class="quick-extra">
+              <div class="mini-thumb"></div>
+              <div>
+                <strong>Malé návyky pro bezpečnější práci s AI</strong>
+                <span>Jak si držet kontrolu nad vstupy, výstupy i daty.</span>
+              </div>
+            </li>
+          </ul>
+          <button class="side-link quick-expand-toggle" type="button" aria-expanded="false">Zobrazit vše <span>→</span></button>
+        </section>
+
+        <section class="side-card stats-card">
+          <h4>Budoucnost se tvoří díky nám.</h4>
+          <p>Pojďme ji tvořit odpovědně. Data, otázky a veřejná diskuse dávají technologiím směr.</p>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div class="stat-number">12.4K</div>
+              <div class="stat-label">Čtenářů</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number">2.1K</div>
+              <div class="stat-label">Odběratelů</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-number">85</div>
+              <div class="stat-label">Zemí</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="bottom-grid" id="mapa">
+      <article class="map-card map-card-reference" aria-label="Mapa témat">
+        <div class="map-reference-surface" role="img" aria-label="Mapa témat s centrálním uzlem Studium a propojenými oblastmi práce, programování, marketingu, zdraví, psychologie, etiky, vztahů a zábavy">
+          <button class="map-reference-button" type="button" aria-label="Otevřít mapu témat"></button>
+        </div>
+      </article>
+
+      <article class="stats-card">
+        <h4>Směřujeme k informované budoucnosti</h4>
+        <p>Stránka spojuje popularizační články, hlubší rozbory i kratší formáty pro rychlý přehled o tom, kde AI zasahuje do života.</p>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-number">128</div>
+            <div class="stat-label">Článků</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-number">24</div>
+            <div class="stat-label">Autorů</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-number">17</div>
+            <div class="stat-label">Témat</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="topics-ribbon" aria-label="Přehled témat">
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> AI v práci</div>
+        <strong>Práce a automatizace</strong>
+        <div class="count">24 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> AI ve vzdělávání</div>
+        <strong>Učení nové generace</strong>
+        <div class="count">20 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> AI a společnost</div>
+        <strong>Veřejný dopad technologií</strong>
+        <div class="count">19 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> Zdraví a AI</div>
+        <strong>Diagnostika a péče</strong>
+        <div class="count">18 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> Etika a právo</div>
+        <strong>Hranice autonomie</strong>
+        <div class="count">16 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> Kreativita</div>
+        <strong>Tvorba s algoritmy</strong>
+        <div class="count">14 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>◈</span> Budoucnost</div>
+        <strong>Scénáře dalších let</strong>
+        <div class="count">17 článků</div>
+      </article>
+      <article class="topic-pill">
+        <div class="pill-top"><span>⋯</span> Zobrazit vše</div>
+        <strong>Všechna témata</strong>
+        <div class="count">Otevřít přehled</div>
+      </article>
+    </section>
+  </div>
+
+
+
+
+<script id="ai-life-quick-thoughts-modal-script-v100">
+  (() => {
+    const toggle = document.querySelector('.quick-expand-toggle');
+    const backdrop = document.querySelector('.quick-thoughts-backdrop');
+    const modal = document.querySelector('.quick-thoughts-modal');
+    const close = document.querySelector('.quick-thoughts-close');
+
+    if (!toggle || !backdrop || !modal || !close) return;
+
+    const setOpen = (open) => {
+      document.body.classList.toggle('quick-thoughts-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      modal.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+      if (open) {
+        const list = modal.querySelector('.quick-thoughts-modal-list');
+        if (list) list.scrollTop = 0;
+      }
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setOpen(true);
+    });
+
+    close.addEventListener('click', () => setOpen(false));
+    backdrop.addEventListener('click', () => setOpen(false));
+
+    backdrop.addEventListener('wheel', (event) => {
+      if (document.body.classList.contains('quick-thoughts-open')) event.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('quick-thoughts-open')) {
+        setOpen(false);
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2546 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="VŠ efektivně: balíčky pro vysokoškoláky, bakalářky, diplomky, metodiku, výzkum a obhajobu." />
+    <title>VŠ efektivně | Balíčky pro vysokoškoláky</title>
+    <script type="module" crossorigin src="/assets/index-statistika-v18.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index--hv9hz_f.css">
+  
+<style id="homecards-v2-css">
+  .homecards-grid-v2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .homecard-v2 {
+    min-height: 510px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(203, 213, 225, .86);
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 86% 12%, rgba(219, 234, 254, .72), transparent 13rem),
+      #ffffff;
+    box-shadow: 0 22px 58px rgba(15, 23, 42, .095);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .homecard-v2:hover {
+    transform: translateY(-3px);
+    border-color: rgba(147, 197, 253, .92);
+    box-shadow: 0 30px 78px rgba(15, 23, 42, .13);
+  }
+
+  .homecard-v2__image {
+    margin: 16px 16px 0;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #eef6ff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  .homecard-v2__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .homecard-v2__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28px 32px 30px;
+  }
+
+  .homecard-v2__kicker {
+    margin-bottom: 13px;
+    color: #155dfc;
+    font-size: .72rem;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+
+  .homecard-v2__title {
+    margin: 0;
+    color: #071326;
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(1.72rem, 2.1vw, 2.22rem);
+    line-height: 1.08;
+    font-weight: 650;
+    letter-spacing: -.045em;
+  }
+
+  .homecard-v2__text {
+    margin: 17px 0 0;
+    color: #475569;
+    font-size: 1.02rem;
+    line-height: 1.48rem;
+    font-weight: 420;
+  }
+
+  .homecard-v2__cta {
+    margin-top: auto;
+    padding-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #155dfc;
+    font-size: 1.05rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    width: fit-content;
+  }
+
+  .homecard-v2__cta:hover {
+    gap: 14px;
+  }
+
+  @media (max-width: 820px) {
+    .homecards-grid-v2 {
+      grid-template-columns: 1fr !important;
+      gap: 22px !important;
+    }
+
+    .homecard-v2 {
+      min-height: auto;
+      border-radius: 26px;
+    }
+
+    .homecard-v2__image {
+      height: 190px;
+      border-radius: 20px;
+    }
+
+    .homecard-v2__body {
+      padding: 24px 24px 26px;
+    }
+  }
+</style>
+
+
+<style id="vs-typography-polish-v1">
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.012em;
+  }
+
+  main p,
+  section p,
+  article p,
+  aside p,
+  .lead,
+  .support,
+  .homecard-v2__text {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.035rem) !important;
+    line-height: 1.43 !important;
+    letter-spacing: -0.018em !important;
+    font-weight: 400 !important;
+  }
+
+  main li,
+  section li,
+  article li,
+  aside li {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(0.95rem, 0.98vw, 1.03rem) !important;
+    line-height: 1.42 !important;
+    letter-spacing: -0.016em !important;
+  }
+
+  main h1,
+  main h2,
+  main h3,
+  section h1,
+  section h2,
+  section h3,
+  article h1,
+  article h2,
+  article h3 {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif !important;
+    letter-spacing: -0.048em;
+  }
+
+  .homecard-v2__title,
+  article h3 {
+    font-weight: 650 !important;
+    line-height: 1.08 !important;
+  }
+
+  .homecard-v2__text {
+    margin-top: 0.88rem !important;
+  }
+
+  .homecard-v2__body {
+    padding-top: 1.55rem !important;
+  }
+
+  @media (max-width: 680px) {
+    main p,
+    section p,
+    article p,
+    aside p,
+    .lead,
+    .support,
+    .homecard-v2__text {
+      font-size: 0.95rem !important;
+      line-height: 1.42 !important;
+    }
+  }
+</style>
+
+
+<style id="vs-detail-polish-v2">
+  .homecard-v2__image {
+    border-radius: 26px !important;
+    overflow: hidden !important;
+    clip-path: inset(0 round 26px) !important;
+    border: 1px solid rgba(191, 219, 254, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.96);
+  }
+
+  .homecard-v2__image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 26px !important;
+    clip-path: inset(0 round 26px) !important;
+  }
+
+  .vs-metric-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  .vs-metric-number {
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif !important;
+    font-size: clamp(1.8rem, 2.5vw, 2.4rem) !important;
+    line-height: 1.02 !important;
+    font-weight: 760 !important;
+    letter-spacing: -0.04em !important;
+    color: #071326 !important;
+  }
+
+  .vs-metric-label {
+    font-family: "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif !important;
+    font-size: clamp(1rem, 1.05vw, 1.12rem) !important;
+    line-height: 1.36 !important;
+    font-weight: 430 !important;
+    letter-spacing: -0.018em !important;
+    color: #475569 !important;
+    max-width: 32ch;
+  }
+</style>
+
+
+<style id="vs-homecards-v7-fit">
+  .homecard-v2 {
+    border-radius: 34px !important;
+    overflow: hidden !important;
+  }
+
+  .homecard-v2__image {
+    margin: 8px 8px 0 !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    overflow: hidden !important;
+    border-radius: 26px !important;
+    clip-path: inset(0 round 26px) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .homecard-v2__image img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    border-radius: 26px !important;
+    clip-path: inset(0 round 26px) !important;
+  }
+
+  .homecard-v2__body {
+    padding: 24px 28px 28px !important;
+  }
+
+  @media (max-width: 820px) {
+    .homecard-v2 {
+      border-radius: 30px !important;
+    }
+
+    .homecard-v2__image {
+      margin: 8px 8px 0 !important;
+      border-radius: 22px !important;
+      clip-path: inset(0 round 22px) !important;
+    }
+
+    .homecard-v2__image img {
+      border-radius: 22px !important;
+      clip-path: inset(0 round 22px) !important;
+    }
+
+    .homecard-v2__body {
+      padding: 22px 20px 24px !important;
+    }
+  }
+</style>
+
+
+<style id="vs-lineheight-v8">
+  /* Jemnější microsofťácké řádkování v blocích na homepage */
+  .vs-metric-card {
+    gap: 10px !important;
+  }
+
+  .vs-metric-number {
+    line-height: 0.98 !important;
+  }
+
+  .vs-metric-label {
+    line-height: 1.24 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .homecard-v2__title {
+    line-height: 1.02 !important;
+  }
+
+  .homecard-v2__text {
+    line-height: 1.32 !important;
+    margin-top: 0.72rem !important;
+  }
+
+  #pro-koho article h3 {
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  #pro-koho article p {
+    line-height: 1.42 !important;
+    letter-spacing: -0.018em !important;
+  }
+
+  @media (max-width: 820px) {
+    .vs-metric-label {
+      line-height: 1.22 !important;
+    }
+
+    .homecard-v2__text {
+      line-height: 1.28 !important;
+    }
+
+    #pro-koho article p {
+      line-height: 1.36 !important;
+    }
+  }
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="vs-blog-section-refine-v26">
+  #blog .vs-blog-left-v26 h2 {
+    max-width: 12.6ch;
+    font-size: clamp(2.9rem, 5vw, 4.55rem) !important;
+    line-height: 0.98 !important;
+    letter-spacing: -0.055em !important;
+    text-wrap: balance;
+  }
+
+  #blog .vs-blog-left-v26 p {
+    max-width: 42rem;
+    font-size: 1.08rem;
+    line-height: 1.55;
+    color: #475569 !important;
+  }
+
+  #blog .vs-blog-left-v26 .vs-blog-cta-v26,
+  #blog .vs-blog-card-v26 .vs-blog-cta-v26 {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 26px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, #2563eb 0%, #315efb 52%, #1d4ed8 100%) !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+    box-shadow: 0 16px 28px rgba(37,99,235,0.22), inset 0 1px 0 rgba(255,255,255,0.24);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+
+  #blog .vs-blog-left-v26 .vs-blog-cta-v26:hover,
+  #blog .vs-blog-card-v26 .vs-blog-cta-v26:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 32px rgba(37,99,235,0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+    filter: brightness(1.02);
+  }
+
+  #blog .vs-blog-left-v26 .vs-blog-cta-v26 svg,
+  #blog .vs-blog-card-v26 .vs-blog-cta-v26 svg {
+    margin-left: 6px;
+  }
+
+  #blog .vs-blog-card-v26 {
+    position: relative;
+  }
+
+  #blog .vs-blog-card-v26 h3 {
+    max-width: 15ch;
+    font-size: clamp(2.1rem, 3.1vw, 3rem) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.04em !important;
+    text-wrap: balance;
+  }
+
+  #blog .vs-blog-card-v26 p {
+    max-width: 34rem;
+    color: rgba(226,232,240,0.88) !important;
+    font-size: 1.05rem;
+    line-height: 1.56;
+  }
+
+  #blog .vs-blog-card-v26::after {
+    content: "";
+    position: absolute;
+    right: 28px;
+    bottom: 26px;
+    width: 150px;
+    height: 150px;
+    border-radius: 32px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.14), rgba(255,255,255,0.02) 62%, transparent 70%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1024px) {
+    #blog .vs-blog-left-v26 h2,
+    #blog .vs-blog-card-v26 h3 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #blog .vs-blog-left-v26 p,
+    #blog .vs-blog-card-v26 p {
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+  }
+</style>
+
+
+<script id="vs-blog-section-refine-script-v26">
+(function () {
+  const normalize = (value) => (value || '').replace(/\s+/g, ' ').trim();
+
+  function refineBlogSection() {
+    const section = document.getElementById('blog');
+    if (!section) return;
+
+    const grid = section.querySelector('.relative.z-10.grid');
+    if (!grid || grid.children.length < 2) return;
+
+    const left = grid.children[0];
+    const rightWrap = grid.children[1];
+    left.classList.add('vs-blog-left-v26');
+
+    const badge = left.querySelector('span, p, div');
+    const heading = left.querySelector('h2');
+    const paragraph = left.querySelector('p:not([class*="uppercase"])');
+    const cta = left.querySelector('a');
+
+    if (heading) {
+      heading.textContent = 'Články jako druhý vstup: rychlá pomoc s dílčími kroky či problémy';
+    }
+
+    if (paragraph) {
+      paragraph.textContent = 'Jde o blog s rychlými radami a praktickou pomocí, díky kterým si můžete projít konkrétní krok, pojem nebo problém ve své práci.';
+    }
+
+    if (cta) {
+      cta.classList.add('vs-blog-cta-v26');
+      // preserve arrow icon if present
+      const icon = cta.querySelector('svg');
+      cta.textContent = 'Prozkoumat články';
+      if (icon) cta.appendChild(icon);
+    }
+
+    const card = rightWrap.querySelector('div[class*="bg-[radial-gradient"], div.rounded-\[1\.7rem\]');
+    const cardFallback = rightWrap.querySelector('div > div') || rightWrap.firstElementChild;
+    const cardInner = card || cardFallback;
+    if (cardInner) {
+      cardInner.classList.add('vs-blog-card-v26');
+      const h3 = cardInner.querySelector('h3');
+      const p = Array.from(cardInner.querySelectorAll('p')).find((el) => !el.closest('a'));
+      const btn = cardInner.querySelector('a');
+      if (h3) h3.textContent = 'Užitečné články k závěrečným pracím a studiu';
+      if (p) p.textContent = 'Praktické texty, které pomohou rychle pochopit pojem, vyřešit dílčí problém nebo si projít konkrétní krok v práci.';
+      if (btn) {
+        btn.classList.add('vs-blog-cta-v26');
+        const icon = btn.querySelector('svg');
+        btn.textContent = 'Prozkoumat články';
+        if (icon) btn.appendChild(icon);
+      }
+    }
+  }
+
+  function run() { refineBlogSection(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  window.addEventListener('load', run);
+  setTimeout(run, 350);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v31">
+  #uvod {
+    padding-top: 22px !important;
+    padding-bottom: 36px !important;
+  }
+
+  @media (min-width: 1024px) {
+    #uvod {
+      padding-top: 24px !important;
+      padding-bottom: 52px !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v31">
+(function () {
+  function adjustHeroSpacingV31() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    hero.style.paddingTop = window.innerWidth >= 1024 ? '24px' : '22px';
+    hero.style.paddingBottom = window.innerWidth >= 1024 ? '52px' : '36px';
+  }
+
+  function run() { adjustHeroSpacingV31(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v32">
+  #uvod {
+    padding-top: 10px !important;
+    padding-bottom: 48px !important;
+  }
+
+  @media (min-width: 1024px) {
+    #uvod {
+      padding-top: 12px !important;
+      padding-bottom: 64px !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v32">
+(function () {
+  function adjustHeroSpacingV32() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    if (window.innerWidth >= 1024) {
+      hero.style.paddingTop = '12px';
+      hero.style.paddingBottom = '64px';
+    } else {
+      hero.style.paddingTop = '10px';
+      hero.style.paddingBottom = '48px';
+    }
+  }
+
+  function run() { adjustHeroSpacingV32(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v33">
+  #uvod {
+    padding-top: 5px !important;
+  }
+
+  @media (min-width: 1024px) {
+    #uvod {
+      padding-top: 6px !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v33">
+(function () {
+  function adjustHeroSpacingV33() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    if (window.innerWidth >= 1024) {
+      hero.style.paddingTop = '6px';
+    } else {
+      hero.style.paddingTop = '5px';
+    }
+  }
+
+  function run() { adjustHeroSpacingV33(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v34">
+  #uvod {
+    padding-top: 0 !important;
+  }
+
+  @media (min-width: 1024px) {
+    #uvod {
+      padding-top: 0 !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v34">
+(function () {
+  function adjustHeroSpacingV34() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    hero.style.paddingTop = '0px';
+  }
+
+  function run() { adjustHeroSpacingV34(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v35">
+  /* Posun pouze prvků úvodní sekce výš. Pozadí a hranice sekce zůstávají. */
+  #uvod > * {
+    transform: translateY(-6px) !important;
+  }
+
+  @media (max-width: 1023px) {
+    #uvod > * {
+      transform: translateY(-5px) !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v35">
+(function () {
+  function adjustHeroSpacingV35() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    const shift = window.innerWidth >= 1024 ? '-6px' : '-5px';
+    Array.from(hero.children || []).forEach((child) => {
+      child.style.transform = `translateY(${shift})`;
+    });
+  }
+
+  function run() { adjustHeroSpacingV35(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v36">
+  /* Další stejné posunutí prvků úvodní sekce výš. Pozadí a hranice sekce zůstávají. */
+  #uvod > * {
+    transform: translateY(-12px) !important;
+  }
+
+  @media (max-width: 1023px) {
+    #uvod > * {
+      transform: translateY(-10px) !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v36">
+(function () {
+  function adjustHeroSpacingV36() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    const shift = window.innerWidth >= 1024 ? '-12px' : '-10px';
+    Array.from(hero.children || []).forEach((child) => {
+      child.style.transform = `translateY(${shift})`;
+    });
+  }
+
+  function run() { adjustHeroSpacingV36(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-home-hero-spacing-v37">
+  /* Ještě jedno stejné posunutí prvků úvodní sekce výš. */
+  #uvod > * {
+    transform: translateY(-18px) !important;
+  }
+
+  @media (max-width: 1023px) {
+    #uvod > * {
+      transform: translateY(-15px) !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-spacing-script-v37">
+(function () {
+  function adjustHeroSpacingV37() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+    const shift = window.innerWidth >= 1024 ? '-18px' : '-15px';
+    Array.from(hero.children || []).forEach((child) => {
+      child.style.transform = `translateY(${shift})`;
+    });
+  }
+
+  function run() { adjustHeroSpacingV37(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-header-nav-adjust-v62">
+  .vs-header-nav-custom {
+    display: flex !important;
+    align-items: center !important;
+    gap: 34px !important;
+    margin-left: 56px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .vs-header-nav-custom a {
+    white-space: nowrap !important;
+  }
+
+  @media (max-width: 1340px) {
+    .vs-header-nav-custom {
+      gap: 26px !important;
+      margin-left: 40px !important;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .vs-header-nav-custom {
+      gap: 20px !important;
+      margin-left: 28px !important;
+    }
+  }
+</style>
+
+<script id="vs-header-nav-adjust-script-v62">
+(function () {
+  const normalize = (value) => (value || '').replace(/\s+/g, ' ').trim();
+
+  function applyNavUpdate() {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    const navs = Array.from(header.querySelectorAll('nav'));
+    const desktopNav = navs.find((nav) => !/flex-col/.test(nav.className || ''));
+    const mobileNav = navs.find((nav) => /flex-col/.test(nav.className || ''));
+
+    const desired = [
+      { label: 'O autorovi', href: '/o-autorovi' },
+      { label: 'Kontakt', href: '/kontakt' },
+      { label: 'Obchodní podmínky', href: '/obchodni-podminky' }
+    ];
+
+    function rebuild(nav) {
+      if (!nav) return;
+      const links = Array.from(nav.querySelectorAll('a'));
+      const map = new Map(links.map((a) => [normalize(a.textContent), a]));
+      links.forEach((a) => a.remove());
+
+      desired.forEach((item) => {
+        const link = map.get(item.label) || document.createElement('a');
+        link.textContent = item.label;
+        if (!map.get(item.label)) {
+          link.href = item.href;
+        } else if (!link.getAttribute('href') || link.getAttribute('href') === '#') {
+          link.href = item.href;
+        }
+        nav.appendChild(link);
+      });
+    }
+
+    rebuild(desktopNav);
+    rebuild(mobileNav);
+
+    if (desktopNav) {
+      desktopNav.classList.add('vs-header-nav-custom');
+      desktopNav.style.display = 'flex';
+      desktopNav.style.alignItems = 'center';
+      desktopNav.style.gap = '34px';
+      desktopNav.style.marginLeft = '56px';
+      desktopNav.style.flexWrap = 'nowrap';
+    }
+  }
+
+  function run() { applyNavUpdate(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="vs-home-clean-rebuild-v109">
+  /* v109: clean rebuild. Header a hero jsou nové izolované bloky bez závislosti na starých úpravách. */
+
+  :root {
+    --v109-bg: #f6f9ff;
+    --v109-text: #07111f;
+    --v109-muted: #40516a;
+    --v109-blue: #2563eb;
+    --v109-violet: #5b3ff2;
+    --v109-purple: #6d5cff;
+    --v109-border: rgba(15, 23, 42, .09);
+    --v109-border-soft: rgba(99, 116, 140, .15);
+    --v109-surface: rgba(255,255,255,.78);
+    --v109-shadow-sm: 0 8px 20px rgba(15, 23, 42, .045);
+    --v109-shadow-md: 0 18px 42px rgba(30, 64, 175, .12);
+    --v109-shadow-lg: 0 28px 70px rgba(74, 82, 200, .16);
+  }
+
+  body {
+    background: var(--v109-bg) !important;
+  }
+
+  .vs-v109-header-shell {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    padding: 18px 0 14px;
+    background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.66));
+    backdrop-filter: blur(18px) saturate(1.08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  }
+
+  .vs-v109-header {
+    width: min(1488px, calc(100% - 48px));
+    min-height: 76px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 34px;
+    padding: 0 26px 0 28px;
+    border: 1px solid var(--v109-border);
+    border-radius: 22px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 18px 42px rgba(15,23,42,.06), inset 0 1px 0 rgba(255,255,255,.86);
+    backdrop-filter: blur(22px) saturate(1.12);
+    -webkit-backdrop-filter: blur(22px) saturate(1.12);
+  }
+
+  .vs-v109-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--v109-text);
+    text-decoration: none;
+    min-width: 220px;
+  }
+
+  .vs-v109-logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .vs-v109-logo-text strong {
+    display: block;
+    font-size: 1.18rem;
+    line-height: 1;
+    letter-spacing: -.024em;
+    font-weight: 860;
+  }
+
+  .vs-v109-logo-text span {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: .72rem;
+    line-height: 1;
+    font-weight: 650;
+  }
+
+  .vs-v109-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(22px, 2.4vw, 38px);
+  }
+
+  .vs-v109-nav a {
+    position: relative;
+    color: #28364d;
+    text-decoration: none;
+    font-size: .96rem;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.012em;
+    padding: 12px 0;
+  }
+
+  .vs-v109-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--v109-blue), var(--v109-violet));
+    opacity: 0;
+    transform: scaleX(.55);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+
+  .vs-v109-nav a:hover::after {
+    opacity: .72;
+    transform: scaleX(1);
+  }
+
+  .vs-v109-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vs-v109-header-btn {
+    min-height: 52px;
+    min-width: 188px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 0 22px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-size: .94rem;
+    font-weight: 810;
+    letter-spacing: -.012em;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+
+  .vs-v109-header-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .vs-v109-header-btn.primary {
+    color: white;
+    border: 1px solid rgba(255,255,255,.34);
+    background: linear-gradient(90deg, #4b21db 0%, #5c36ee 52%, #7368ff 100%);
+    box-shadow: 0 16px 34px rgba(79,70,229,.22), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+
+  .vs-v109-header-btn.secondary {
+    color: var(--v109-text);
+    border: 1px solid rgba(15,23,42,.10);
+    background: rgba(255,255,255,.68);
+    box-shadow: 0 12px 28px rgba(15,23,42,.055), inset 0 1px 0 rgba(255,255,255,.82);
+  }
+
+  .vs-v109-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100vh - 108px);
+    padding: clamp(54px, 5.2vw, 76px) 0 clamp(104px, 9vw, 136px);
+    background:
+      radial-gradient(circle at 8% 8%, rgba(84,142,255,.09), transparent 28%),
+      radial-gradient(circle at 92% 16%, rgba(124,87,255,.13), transparent 31%),
+      linear-gradient(180deg, #fbfdff 0%, #f5f9ff 54%, #eef5fd 100%);
+  }
+
+  .vs-v109-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(37,99,235,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,.028) 1px, transparent 1px),
+      linear-gradient(135deg, transparent 0 51%, rgba(96,111,255,.060) 51% 100%);
+    background-size: 34px 34px, 34px 34px, 100% 100%;
+    mask-image: linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.34) 72%, transparent 100%);
+  }
+
+  .vs-v109-hero::after {
+    content: "";
+    position: absolute;
+    right: 7%;
+    top: 15%;
+    width: min(580px, 42vw);
+    height: min(580px, 42vw);
+    border-radius: 999px;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(108,96,255,.13), rgba(37,99,235,.06) 48%, transparent 72%);
+    filter: blur(18px);
+  }
+
+  .vs-v109-hero-grid {
+    width: min(1488px, calc(100% - 48px));
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(590px, .9fr) minmax(660px, 1.1fr);
+    gap: clamp(48px, 5vw, 78px);
+    align-items: center;
+  }
+
+  .vs-v109-copy {
+    max-width: 690px;
+  }
+
+  .vs-v109-badge {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(37,99,235,.14);
+    background: rgba(255,255,255,.78);
+    color: #1d4ed8;
+    font-size: .95rem;
+    font-weight: 730;
+    box-shadow: 0 10px 24px rgba(37,99,235,.075), inset 0 1px 0 rgba(255,255,255,.84);
+  }
+
+  .vs-v109-heading {
+    max-width: 13.7ch;
+    margin: 30px 0 0;
+    color: var(--v109-text);
+    font-size: clamp(3.7rem, 5.08vw, 5.92rem);
+    line-height: .97;
+    letter-spacing: -.056em;
+    font-weight: 820;
+    text-wrap: balance;
+  }
+
+  .vs-v109-heading .gradient {
+    background: linear-gradient(95deg, #275eef 0%, #505bff 46%, #7657ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .vs-v109-lead {
+    max-width: 650px;
+    margin: 24px 0 0;
+    color: #3f4f66;
+    font-size: 1.05rem;
+    line-height: 1.62;
+    letter-spacing: -.012em;
+  }
+
+  .vs-v109-chips {
+    max-width: 610px;
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(130px, max-content));
+    gap: 8px 9px;
+  }
+
+  .vs-v109-chip {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--v109-border-soft);
+    background: rgba(255,255,255,.68);
+    color: #26354c;
+    font-size: .78rem;
+    font-weight: 730;
+    letter-spacing: -.012em;
+    box-shadow: 0 6px 14px rgba(15,23,42,.030), inset 0 1px 0 rgba(255,255,255,.82);
+    white-space: nowrap;
+  }
+
+  .vs-v109-chip i {
+    width: 16px;
+    height: 16px;
+    display: inline-grid;
+    place-items: center;
+    color: #4f46e5;
+    font-style: normal;
+    font-size: 14px;
+  }
+
+  .vs-v109-cta-row {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .vs-v109-primary {
+    min-width: 236px;
+    min-height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.36);
+    background: linear-gradient(90deg, #4b21db 0%, #6037f0 54%, #7667ff 100%);
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.02rem;
+    font-weight: 820;
+    letter-spacing: -.012em;
+    box-shadow: 0 18px 38px rgba(79,70,229,.24), inset 0 1px 0 rgba(255,255,255,.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .vs-v109-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 44px rgba(79,70,229,.27), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+
+  .vs-v109-visual {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    justify-self: end;
+  }
+
+  .vs-v109-visual::before {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    z-index: -1;
+    border-radius: 42px;
+    background:
+      radial-gradient(circle at 22% 8%, rgba(68,112,255,.13), transparent 34%),
+      radial-gradient(circle at 88% 18%, rgba(137,102,255,.16), transparent 32%),
+      linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.18));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.86);
+  }
+
+  .vs-v109-visual-frame {
+    width: 100%;
+    aspect-ratio: 800 / 598;
+    border-radius: 34px;
+    border: 1px solid rgba(255,255,255,.84);
+    background: rgba(255,255,255,.66);
+    box-shadow: 0 26px 66px rgba(77,89,200,.16), 0 10px 30px rgba(15,23,42,.065), inset 0 1px 0 rgba(255,255,255,.82);
+    overflow: hidden;
+  }
+
+  .vs-v109-visual-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  .vs-v109-trust-strip {
+    position: absolute;
+    left: 50%;
+    bottom: -45px;
+    transform: translateX(-50%);
+    width: min(600px, calc(100% - 78px));
+    min-height: 74px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 22px;
+    border: 1px solid rgba(125,111,255,.16);
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 18px 42px rgba(77,89,200,.13), inset 0 1px 0 rgba(255,255,255,.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .vs-v109-trust-item, .vs-v109-proof-item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 10px;
+    align-items: center;
+  }
+
+  .vs-v109-trust-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: #4f46e5;
+    background: radial-gradient(circle at 50% 42%, rgba(255,255,255,.88), transparent 38%), linear-gradient(135deg, rgba(53,102,255,.18), rgba(126,91,255,.20));
+    box-shadow: inset 0 0 0 1px rgba(79,70,229,.20), 0 7px 16px rgba(80,87,220,.10);
+    font-size: 16px;
+  }
+
+  .vs-v109-trust-title, .vs-v109-proof-title {
+    display: block;
+    color: #26354c;
+    font-size: .79rem;
+    font-weight: 830;
+    letter-spacing: -.012em;
+    line-height: 1.1;
+  }
+
+  .vs-v109-trust-copy, .vs-v109-proof-copy {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: .74rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .vs-v109-proof-bar {
+    position: absolute;
+    left: clamp(24px, 6vw, 92px);
+    bottom: 22px;
+    width: min(760px, calc(100vw - 48px));
+    min-height: 66px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 11px 15px;
+    border-radius: 22px;
+    border: 1px solid rgba(99,116,140,.12);
+    background: rgba(255,255,255,.68);
+    box-shadow: 0 14px 34px rgba(15,23,42,.060), inset 0 1px 0 rgba(255,255,255,.80);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .vs-v109-proof-icon {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    color: white;
+    font-size: 14px;
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+  }
+
+  .vs-v109-proof-title {
+    font-size: .73rem;
+  }
+
+  .vs-v109-proof-copy {
+    font-size: .68rem;
+  }
+
+  @media (max-width: 1240px) {
+    .vs-v109-hero-grid {
+      grid-template-columns: 1fr;
+      max-width: 980px;
+    }
+
+    .vs-v109-visual {
+      justify-self: center;
+      max-width: 780px;
+      margin-bottom: 56px;
+    }
+
+    .vs-v109-proof-bar {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: min(780px, calc(100% - 40px));
+      margin: -52px auto 0;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .vs-v109-header {
+      grid-template-columns: auto 1fr;
+    }
+
+    .vs-v109-nav {
+      display: none;
+    }
+
+    .vs-v109-header-actions {
+      justify-self: end;
+    }
+
+    .vs-v109-header-btn.secondary {
+      display: none;
+    }
+
+    .vs-v109-proof-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .vs-v109-header {
+      width: min(100% - 24px, 1488px);
+      padding: 0 14px;
+      min-height: 64px;
+      border-radius: 18px;
+    }
+
+    .vs-v109-logo {
+      min-width: 0;
+    }
+
+    .vs-v109-logo-text span {
+      display: none;
+    }
+
+    .vs-v109-header-btn.primary {
+      min-width: 0;
+      padding: 0 14px;
+    }
+
+    .vs-v109-hero {
+      padding-top: 40px;
+    }
+
+    .vs-v109-hero-grid {
+      width: min(100% - 28px, 980px);
+    }
+
+    .vs-v109-heading {
+      max-width: 100%;
+      font-size: clamp(2.42rem, 11.5vw, 3.65rem);
+      line-height: .99;
+    }
+
+    .vs-v109-chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 100%;
+    }
+
+    .vs-v109-primary {
+      width: 100%;
+    }
+
+    .vs-v109-trust-strip,
+    .vs-v109-proof-bar {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      width: 100%;
+      margin-top: 14px;
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+
+<script id="vs-home-clean-rebuild-script-v109">
+(function () {
+  function buildHomeV109() {
+    const root = document.getElementById('root');
+    const oldHeader = document.querySelector('header');
+    const oldHero = document.getElementById('uvod');
+
+    if (!oldHeader || !oldHero || oldHero.dataset.v109Built === 'true') return;
+
+    oldHeader.className = 'vs-v109-header-shell';
+    oldHeader.innerHTML = `
+      <div class="vs-v109-header">
+        <a class="vs-v109-logo" href="/">
+          <img src="/vs-logo.png" alt="VŠ efektivně">
+          <span class="vs-v109-logo-text">
+            <strong>VŠ efektivně</strong>
+            <span>balíčky pro závěrečné práce</span>
+          </span>
+        </a>
+
+        <nav class="vs-v109-nav" aria-label="Hlavní navigace">
+          <a href="/o-autorovi">O autorovi</a>
+          <a href="/kontakt">Kontakt</a>
+          <a href="/balicky">Balíčky</a>
+          <a href="/blog">Články</a>
+          <a href="/obchodni-podminky">Obchodní podmínky</a>
+        </nav>
+
+        <div class="vs-v109-header-actions">
+          <a class="vs-v109-header-btn primary" href="/balicky">Prozkoumat balíčky <span aria-hidden="true">›</span></a>
+          <a class="vs-v109-header-btn secondary" href="/blog">Prozkoumat články <span aria-hidden="true">›</span></a>
+        </div>
+      </div>
+    `;
+
+    oldHero.dataset.v109Built = 'true';
+    oldHero.className = 'vs-v109-hero';
+    oldHero.innerHTML = `
+      <div class="vs-v109-hero-grid">
+        <div class="vs-v109-copy">
+          <div class="vs-v109-badge">✧ Praktické balíčky pro vysokoškoláky</div>
+
+          <h1 class="vs-v109-heading">
+            Dopište závěrečnou práci <span class="gradient">s&nbsp;jasným postupem.</span>
+            Bez chaosu a zbytečných nervů.
+          </h1>
+
+          <p class="vs-v109-lead">
+            Získejte praktické materiály, metodickou oporu a kontrolní postupy od akademika,
+            který ví, co vedoucí a komise skutečně hodnotí. Ne obecné rady z internetu,
+            ale strukturu, kterou můžete použít hned.
+          </p>
+
+          <div class="vs-v109-chips" aria-label="Oblasti podpory">
+            <span class="vs-v109-chip"><i>⌁</i>Cíle práce</span>
+            <span class="vs-v109-chip"><i>▣</i>Metodika</span>
+            <span class="vs-v109-chip"><i>↟</i>Sběr dat</span>
+            <span class="vs-v109-chip"><i>✧</i>Práce s AI</span>
+            <span class="vs-v109-chip"><i>⌕</i>Analytická část</span>
+            <span class="vs-v109-chip"><i>◉</i>Rešerše</span>
+            <span class="vs-v109-chip"><i>◌</i>Výzkumné metody</span>
+            <span class="vs-v109-chip"><i>◇</i>Obhajoba</span>
+          </div>
+
+          <div class="vs-v109-cta-row">
+            <a class="vs-v109-primary" href="/balicky">Prozkoumat balíčky <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+
+        <div class="vs-v109-visual">
+          <div class="vs-v109-visual-frame">
+            <img src="/home-hero-premium-visual-v109.png" alt="Student při psaní závěrečné práce s metodickou podporou">
+          </div>
+
+          <div class="vs-v109-trust-strip">
+            <div class="vs-v109-trust-item">
+              <span class="vs-v109-trust-icon">⌁</span>
+              <span><b class="vs-v109-trust-title">Jasná struktura</b><small class="vs-v109-trust-copy">Krok za krokem</small></span>
+            </div>
+            <div class="vs-v109-trust-item">
+              <span class="vs-v109-trust-icon">▣</span>
+              <span><b class="vs-v109-trust-title">Metodická opora</b><small class="vs-v109-trust-copy">Od akademika</small></span>
+            </div>
+            <div class="vs-v109-trust-item">
+              <span class="vs-v109-trust-icon">◷</span>
+              <span><b class="vs-v109-trust-title">Méně stresu</b><small class="vs-v109-trust-copy">Více jistoty</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-v109-proof-bar">
+        <div class="vs-v109-proof-item">
+          <span class="vs-v109-proof-icon">✓</span>
+          <span><b class="vs-v109-proof-title">Tvořeno akademikem</b><small class="vs-v109-proof-copy">Praxe z výuky i komisí</small></span>
+        </div>
+        <div class="vs-v109-proof-item">
+          <span class="vs-v109-proof-icon">✓</span>
+          <span><b class="vs-v109-proof-title">Okamžitě použitelné</b><small class="vs-v109-proof-copy">Šablony, checklisty, příklady</small></span>
+        </div>
+        <div class="vs-v109-proof-item">
+          <span class="vs-v109-proof-icon">✓</span>
+          <span><b class="vs-v109-proof-title">Šetří čas a stres</b><small class="vs-v109-proof-copy">Jasný postup za krokem</small></span>
+        </div>
+        <div class="vs-v109-proof-item">
+          <span class="vs-v109-proof-icon">✓</span>
+          <span><b class="vs-v109-proof-title">Pravidelně aktualizováno</b><small class="vs-v109-proof-copy">Podle metodik a trendů</small></span>
+        </div>
+      </div>
+    `;
+  }
+
+  function run() { buildHomeV109(); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+
+  window.addEventListener('load', run);
+  setTimeout(run, 120);
+  setTimeout(run, 350);
+  setTimeout(run, 900);
+})();
+</script>
+
+
+<style id="vs-home-proofbar-v110">
+  /* v110: premium polish for the lower trust/proof bar under the CTA */
+
+  .vs-v109-hero {
+    padding-bottom: clamp(120px, 10vw, 148px) !important;
+  }
+
+  .vs-v109-proof-bar {
+    left: clamp(22px, 5.6vw, 92px) !important;
+    bottom: 14px !important;
+    width: min(784px, calc(100vw - 56px)) !important;
+    min-height: 60px !important;
+    gap: 8px !important;
+    padding: 10px 16px !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(99,116,140,.10) !important;
+    background: rgba(255,255,255,.74) !important;
+    box-shadow: 0 10px 24px rgba(15,23,42,.045), inset 0 1px 0 rgba(255,255,255,.88) !important;
+    backdrop-filter: blur(18px) saturate(1.06) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(1.06) !important;
+  }
+
+  .vs-v109-proof-item {
+    grid-template-columns: 22px 1fr !important;
+    column-gap: 10px !important;
+    align-items: center !important;
+  }
+
+  .vs-v109-proof-icon {
+    display: none !important;
+  }
+
+  .vs-v110-proof-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.60), 0 4px 10px rgba(15,23,42,.05);
+  }
+
+  .vs-v110-proof-item.academic .vs-v110-proof-icon {
+    color: #3b82f6;
+    background: rgba(59,130,246,.12);
+    border: 1px solid rgba(59,130,246,.18);
+  }
+
+  .vs-v110-proof-item.usable .vs-v110-proof-icon {
+    color: #4f8df7;
+    background: rgba(79,141,247,.12);
+    border: 1px solid rgba(79,141,247,.18);
+  }
+
+  .vs-v110-proof-item.time .vs-v110-proof-icon {
+    color: #4fbf86;
+    background: rgba(79,191,134,.13);
+    border: 1px solid rgba(79,191,134,.18);
+  }
+
+  .vs-v110-proof-item.update .vs-v110-proof-icon {
+    color: #8b5cf6;
+    background: rgba(139,92,246,.13);
+    border: 1px solid rgba(139,92,246,.18);
+  }
+
+  .vs-v109-proof-title {
+    font-size: .70rem !important;
+    font-weight: 810 !important;
+    line-height: 1.08 !important;
+    white-space: nowrap;
+    letter-spacing: -.014em !important;
+    color: #2a3850 !important;
+  }
+
+  .vs-v109-proof-copy {
+    margin-top: 2px !important;
+    font-size: .67rem !important;
+    font-weight: 620 !important;
+    line-height: 1.08 !important;
+    color: #728198 !important;
+    letter-spacing: -.01em !important;
+  }
+
+  @media (max-width: 1240px) {
+    .vs-v109-proof-bar {
+      margin: -46px auto 0 !important;
+      width: min(790px, calc(100% - 40px)) !important;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .vs-v109-proof-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .vs-v109-proof-title {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .vs-v109-proof-bar {
+      width: 100% !important;
+      margin-top: 14px !important;
+      padding: 12px 14px !important;
+      grid-template-columns: 1fr !important;
+    }
+
+    .vs-v109-proof-title {
+      white-space: normal;
+    }
+  }
+</style>
+
+
+<script id="vs-home-proofbar-script-v110">
+(function () {
+  function upgradeProofBarV110() {
+    const bar = document.querySelector('.vs-v109-proof-bar');
+    if (!bar || bar.dataset.v110Done === 'true') return;
+
+    bar.dataset.v110Done = 'true';
+    bar.innerHTML = `
+      <div class="vs-v109-proof-item vs-v110-proof-item academic">
+        <span class="vs-v110-proof-icon">✦</span>
+        <span><b class="vs-v109-proof-title">Tvořeno akademikem</b><small class="vs-v109-proof-copy">Praxe z výuky i komisí</small></span>
+      </div>
+      <div class="vs-v109-proof-item vs-v110-proof-item usable">
+        <span class="vs-v110-proof-icon">✓</span>
+        <span><b class="vs-v109-proof-title">Okamžitě použitelné</b><small class="vs-v109-proof-copy">Šablony, checklisty, příklady</small></span>
+      </div>
+      <div class="vs-v109-proof-item vs-v110-proof-item time">
+        <span class="vs-v110-proof-icon">◷</span>
+        <span><b class="vs-v109-proof-title">Šetří čas a stres</b><small class="vs-v109-proof-copy">Jasný postup krok za krokem</small></span>
+      </div>
+      <div class="vs-v109-proof-item vs-v110-proof-item update">
+        <span class="vs-v110-proof-icon">↻</span>
+        <span><b class="vs-v109-proof-title">Pravidelně aktualizováno</b><small class="vs-v109-proof-copy">Podle metodik a trendů</small></span>
+      </div>
+    `;
+  }
+
+  function run() { upgradeProofBarV110(); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+
+  window.addEventListener('load', run);
+  setTimeout(run, 120);
+  setTimeout(run, 480);
+})();
+</script>
+
+
+<style id="vs-home-chips-v111">
+  /* v111: lentilky/chips with intrinsic width and premium mini icons */
+
+  .vs-v109-chips {
+    max-width: 760px !important;
+    margin-top: 24px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 10px 12px !important;
+  }
+
+  .vs-v109-chip {
+    min-height: 38px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    padding: 0 16px 0 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(111,128,166,.18) !important;
+    background: rgba(255,255,255,.72) !important;
+    box-shadow: 0 6px 16px rgba(15,23,42,.035), inset 0 1px 0 rgba(255,255,255,.85) !important;
+    color: #28364d !important;
+    font-size: .80rem !important;
+    font-weight: 740 !important;
+    letter-spacing: -.012em !important;
+    white-space: nowrap !important;
+    backdrop-filter: blur(12px) saturate(1.04) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.04) !important;
+  }
+
+  .vs-v109-chip i {
+    width: 18px !important;
+    height: 18px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+    flex: 0 0 18px !important;
+    border-radius: 999px !important;
+    font-style: normal !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+    color: #5b57f7 !important;
+    background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(247,249,255,.88)) !important;
+    box-shadow: inset 0 0 0 1px rgba(96,104,255,.22), 0 2px 8px rgba(79,70,229,.10) !important;
+  }
+
+  .vs-v109-chip:nth-child(1) i,
+  .vs-v109-chip:nth-child(4) i,
+  .vs-v109-chip:nth-child(8) i {
+    color: #5b57f7 !important;
+    box-shadow: inset 0 0 0 1px rgba(96,104,255,.22), 0 2px 8px rgba(79,70,229,.10) !important;
+  }
+
+  .vs-v109-chip:nth-child(2) i,
+  .vs-v109-chip:nth-child(5) i {
+    color: #4c8df1 !important;
+    box-shadow: inset 0 0 0 1px rgba(76,141,241,.20), 0 2px 8px rgba(76,141,241,.10) !important;
+  }
+
+  .vs-v109-chip:nth-child(3) i,
+  .vs-v109-chip:nth-child(6) i {
+    color: #7b5cf7 !important;
+    box-shadow: inset 0 0 0 1px rgba(123,92,247,.20), 0 2px 8px rgba(123,92,247,.10) !important;
+  }
+
+  .vs-v109-chip:nth-child(7) i {
+    color: #5169f6 !important;
+    box-shadow: inset 0 0 0 1px rgba(81,105,246,.20), 0 2px 8px rgba(81,105,246,.10) !important;
+  }
+
+  @media (max-width: 760px) {
+    .vs-v109-chips {
+      max-width: 100% !important;
+      gap: 8px 8px !important;
+    }
+
+    .vs-v109-chip {
+      min-height: 36px !important;
+      padding: 0 14px 0 11px !important;
+      font-size: .77rem !important;
+    }
+  }
+</style>
+
+
+<script id="vs-home-chips-script-v111">
+(function () {
+  function upgradeChipsV111() {
+    const chipsWrap = document.querySelector('.vs-v109-chips');
+    if (!chipsWrap || chipsWrap.dataset.v111Done === 'true') return;
+    chipsWrap.dataset.v111Done = 'true';
+    chipsWrap.innerHTML = `
+      <span class="vs-v109-chip"><i>↶</i>Cíle práce</span>
+      <span class="vs-v109-chip"><i>▣</i>Metodika</span>
+      <span class="vs-v109-chip"><i>⇱</i>Sběr dat</span>
+      <span class="vs-v109-chip"><i>✦</i>Práce s AI</span>
+      <span class="vs-v109-chip"><i>✣</i>Analytická část</span>
+      <span class="vs-v109-chip"><i>⟐</i>Rešerše</span>
+      <span class="vs-v109-chip"><i>◌</i>Výzkumné metody</span>
+      <span class="vs-v109-chip"><i>◔</i>Obhajoba</span>
+    `;
+  }
+  function run(){ upgradeChipsV111(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', run);
+  setTimeout(run, 120);
+  setTimeout(run, 480);
+})();
+</script>
+
+</head>
+  <body>
+    <div id="root"></div>
+  
+<script id="homecards-v2-script">
+(function () {
+  var cards = [
+    {
+      title: "Jak vlastně začít?",
+      text: "Dostaneš pořadí kroků. Co připravit, co napsat, co zkontrolovat a kdy se pustit do další části.",
+      image: "/home-card-start.png",
+      kicker: "Začátek",
+      href: "/balicky"
+    },
+    {
+      title: "Kdy a jak psát metodiku?",
+      text: "Uvidíš, co je cíl, metoda, výzkumná otázka, sběr dat, vzorek a jak to celé poskládat.",
+      image: "/home-card-metodika.png",
+      kicker: "Metodika",
+      href: "/balicky/metodika"
+    },
+    {
+      title: "Jak to udělat poctivě a bez podvodu?",
+      text: "Balíček práci nenapíše za tebe. Ukáže ti ale cestu, aby ses nemotal v kruhu.",
+      image: "/home-card-poctive.png",
+      kicker: "Poctivě",
+      href: "/balicky"
+    },
+    {
+      title: "Co když nesnáším statistiku?",
+      text: "Klidně ji nesnášej dál, ničemu to vadit nebude :)",
+      image: "/home-card-statistika.png",
+      kicker: "Statistika",
+      href: "/balicky/statistika"
+    }
+  ];
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  function renderCard(card) {
+    return [
+      '<article class="homecard-v2">',
+      '<div class="homecard-v2__image"><img src="' + escapeHtml(card.image) + '" alt="' + escapeHtml(card.title) + '" loading="lazy"></div>',
+      '<div class="homecard-v2__body">',
+      '<div class="homecard-v2__kicker">' + escapeHtml(card.kicker) + '</div>',
+      '<h3 class="homecard-v2__title">' + escapeHtml(card.title) + '</h3>',
+      '<p class="homecard-v2__text">' + escapeHtml(card.text) + '</p>',
+      '<a class="homecard-v2__cta" href="' + escapeHtml(card.href) + '">Chci postup <span aria-hidden="true">→</span></a>',
+      '</div>',
+      '</article>'
+    ].join("");
+  }
+
+  function findCardArticleByTitle(title) {
+    var headings = Array.from(document.querySelectorAll("h2,h3"));
+    var heading = headings.find(function (el) {
+      return el.textContent.trim() === title;
+    });
+    return heading ? heading.closest("article") : null;
+  }
+
+  function enhance() {
+    if (document.querySelector(".homecards-grid-v2")) return true;
+
+    var oldArticles = cards.map(function (card) {
+      return findCardArticleByTitle(card.title);
+    }).filter(Boolean);
+
+    if (oldArticles.length < 4) return false;
+
+    var grid = oldArticles[0].parentElement;
+    if (!grid) return false;
+
+    grid.className = "homecards-grid-v2";
+    grid.innerHTML = cards.map(renderCard).join("");
+    return true;
+  }
+
+  var attempts = 0;
+  var timer = setInterval(function () {
+    attempts += 1;
+    if (enhance() || attempts > 80) {
+      clearInterval(timer);
+    }
+  }, 75);
+
+  window.addEventListener("load", enhance);
+})();
+</script>
+
+
+
+
+
+<style id="vs-home-hero-heading-refine-v45">
+  /* Jemně větší řádkování a o trochu menší nadpis, aby CTA zůstalo v hlavní obrazovce */
+  #uvod .vs-home-hero-heading-v24 {
+    font-size: clamp(4.15rem, 4.55vw, 4.72rem) !important;
+    line-height: 0.92 !important;
+  }
+
+  @media (max-width: 1200px) {
+    #uvod .vs-home-hero-heading-v24 {
+      font-size: clamp(3.8rem, 4.95vw, 4.4rem) !important;
+      line-height: 0.93 !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    #uvod .vs-home-hero-heading-v24 {
+      font-size: clamp(2.95rem, 7.2vw, 3.95rem) !important;
+      line-height: 0.96 !important;
+    }
+  }
+</style>
+
+<style id="vs-home-hero-refine-v46">
+  /* Jemně větší řádkování, o chlup menší nadpis, větší vizuál vpravo */
+  #uvod .vs-home-hero-heading-v24 {
+    font-size: clamp(4rem, 4.38vw, 4.58rem) !important;
+    line-height: 0.955 !important;
+  }
+
+  @media (max-width: 1200px) {
+    #uvod .vs-home-hero-heading-v24 {
+      font-size: clamp(3.72rem, 4.72vw, 4.26rem) !important;
+      line-height: 0.955 !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    #uvod .vs-home-hero-heading-v24 {
+      font-size: clamp(2.9rem, 6.8vw, 3.82rem) !important;
+      line-height: 0.98 !important;
+    }
+  }
+
+  #uvod img[alt="Student u počítače a metodik"] {
+    max-height: 552px !important;
+    width: 100% !important;
+    transform: scale(1.05);
+    transform-origin: center center;
+  }
+
+  @media (max-width: 960px) {
+    #uvod img[alt="Student u počítače a metodik"] {
+      max-height: 500px !important;
+      transform: scale(1.02);
+    }
+  }
+
+  #uvod > * {
+    transform: translateY(-24px) !important;
+  }
+
+  @media (max-width: 1023px) {
+    #uvod > * {
+      transform: translateY(-20px) !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-refine-script-v46">
+(function () {
+  function applyHeroRefineV46() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+
+    const shift = window.innerWidth >= 1024 ? '-24px' : '-20px';
+    Array.from(hero.children || []).forEach((child) => {
+      child.style.transform = `translateY(${shift})`;
+    });
+
+    const heroImg = hero.querySelector('img[alt="Student u počítače a metodik"]');
+    if (heroImg) {
+      heroImg.style.maxHeight = window.innerWidth >= 1024 ? '552px' : '500px';
+      heroImg.style.width = '100%';
+      heroImg.style.transform = window.innerWidth >= 1024 ? 'scale(1.05)' : 'scale(1.02)';
+      heroImg.style.transformOrigin = 'center center';
+    }
+  }
+
+  function run() { applyHeroRefineV46(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+<style id="vs-home-hero-refine-v47">
+  #uvod .vs-home-hero-heading-v24 {
+    max-width: 18.2ch !important;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 1200px) {
+    #uvod .vs-home-hero-heading-v24 {
+      max-width: 16.8ch !important;
+    }
+  }
+
+  @media (max-width: 960px) {
+    #uvod .vs-home-hero-heading-v24 {
+      max-width: none !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-refine-script-v47">
+(function () {
+  function applyHeroRefineV47() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+
+    const heading = hero.querySelector('h1');
+    if (heading) {
+      heading.classList.add('vs-home-hero-heading-v24');
+      heading.innerHTML = 'Dopište závěrečnou práci bez nervů. <span class="vs-nowrap">S&nbsp;člověkem,</span> kterému jich prošla rukama tisícovka';
+    }
+  }
+
+  function run() { applyHeroRefineV47(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+<style id="vs-home-hero-shift-v50">
+  /* Jemně posunout všechny prvky hero sekce výš, ale ponechat malou horní mezeru */
+  #uvod > * {
+    transform: translateY(-46px) !important;
+  }
+
+  @media (max-width: 1023px) {
+    #uvod > * {
+      transform: translateY(-34px) !important;
+    }
+  }
+</style>
+
+<script id="vs-home-hero-shift-script-v48">
+(function () {
+  function applyHeroShiftV50() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+
+    const shift = window.innerWidth >= 1024 ? '-42px' : '-32px';
+    Array.from(hero.children || []).forEach((child) => {
+      child.style.transform = `translateY(${shift})`;
+    });
+  }
+
+  function run() { applyHeroShiftV50(); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+
+
+<style id="vs-scroll-reveal-v58">
+  .vs-azure-reveal,
+  .vs-azure-card {
+    opacity: 0 !important;
+    transform: translate3d(0, 72px, 0) scale(.982) !important;
+    filter: saturate(.96);
+    transition:
+      opacity 980ms cubic-bezier(.16, 1, .3, 1),
+      transform 980ms cubic-bezier(.16, 1, .3, 1),
+      filter 980ms cubic-bezier(.16, 1, .3, 1) !important;
+    transition-delay: var(--vs-delay, 0ms) !important;
+    will-change: opacity, transform, filter;
+  }
+
+  .vs-azure-reveal.vs-azure-visible,
+  .vs-azure-card.vs-azure-visible {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+    filter: saturate(1);
+  }
+
+  .vs-azure-card {
+    transform: translate3d(0, 46px, 0) scale(.988) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vs-azure-reveal,
+    .vs-azure-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      filter: none !important;
+      will-change: auto !important;
+    }
+  }
+</style>
+
+<script id="vs-scroll-reveal-script-v58">
+(function () {
+  const TARGET_SELECTOR = [
+    'section:not(#uvod) > div',
+    '#pro-koho article',
+    '#nabidka article',
+    '#blog > div',
+    '#kontakt > div',
+    'footer > div'
+  ].join(',');
+
+  let observer = null;
+  let setupDone = false;
+
+  function markTargets() {
+    const all = Array.from(document.querySelectorAll(TARGET_SELECTOR))
+      .filter((el) => !el.closest('#uvod'));
+
+    if (!all.length) return false;
+
+    all.forEach((el, index) => {
+      const isCard = el.tagName.toLowerCase() === 'article';
+      el.classList.add(isCard ? 'vs-azure-card' : 'vs-azure-reveal');
+      el.style.setProperty('--vs-delay', `${Math.min((index % 6) * 90, 450)}ms`);
+    });
+
+    return true;
+  }
+
+  function revealByPosition() {
+    const bottom = window.innerHeight || document.documentElement.clientHeight;
+    const targets = Array.from(document.querySelectorAll('.vs-azure-reveal, .vs-azure-card'));
+
+    targets.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < bottom * 0.78 && r.bottom > bottom * 0.08) {
+        el.classList.add('vs-azure-visible');
+      }
+    });
+  }
+
+  function setupObserver() {
+    const targets = Array.from(document.querySelectorAll('.vs-azure-reveal, .vs-azure-card'));
+    if (!targets.length) return;
+
+    if (observer) observer.disconnect();
+
+    if (!('IntersectionObserver' in window)) {
+      revealByPosition();
+      window.addEventListener('scroll', revealByPosition, { passive: true });
+      window.addEventListener('resize', revealByPosition);
+      return;
+    }
+
+    observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('vs-azure-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.18,
+      rootMargin: '0px 0px -22% 0px'
+    });
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+  function initReveal() {
+    const marked = markTargets();
+    if (!marked) return false;
+
+    setupObserver();
+
+    // Tohle je úmyslně o chlup opožděné, aby prohlížeč stihl vykreslit počáteční stav.
+    setTimeout(revealByPosition, 80);
+    setTimeout(revealByPosition, 600);
+    setupDone = true;
+    return true;
+  }
+
+  function retryUntilReactIsRendered() {
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (initReveal() || tries > 80) clearInterval(timer);
+    }, 100);
+  }
+
+  function start() {
+    if (!initReveal()) retryUntilReactIsRendered();
+
+    const root = document.getElementById('root');
+    if (root && 'MutationObserver' in window) {
+      const mo = new MutationObserver(() => {
+        if (!setupDone) initReveal();
+      });
+      mo.observe(root, { childList: true, subtree: true });
+      setTimeout(() => mo.disconnect(), 10000);
+    }
+
+    window.addEventListener('scroll', revealByPosition, { passive: true });
+    window.addEventListener('resize', revealByPosition);
+    window.addEventListener('load', () => setTimeout(revealByPosition, 120));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+
+<style id="vs-home-header-cta-redesign-v59">
+  .vs-pro-nav-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+    transform: translateX(118px);
+  }
+
+  .vs-pro-nav-pill {
+    position: relative;
+    display: inline-flex !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    min-width: 194px;
+    height: 52px;
+    overflow: hidden;
+    border-radius: 999px !important;
+    border: 1px solid rgba(163, 186, 240, 0.5) !important;
+    box-shadow:
+      0 14px 28px rgba(15, 23, 42, 0.10),
+      0 4px 10px rgba(76, 29, 149, 0.08),
+      inset 0 1px 0 rgba(255,255,255,0.65),
+      inset 0 -2px 0 rgba(76, 29, 149, 0.10) !important;
+    text-decoration: none !important;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .vs-pro-nav-pill:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow:
+      0 18px 36px rgba(15, 23, 42, 0.13),
+      0 7px 16px rgba(76, 29, 149, 0.10),
+      inset 0 1px 0 rgba(255,255,255,0.72),
+      inset 0 -2px 0 rgba(76, 29, 149, 0.12) !important;
+    filter: saturate(1.04);
+  }
+
+  .vs-pro-nav-pill:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.28);
+    outline-offset: 3px;
+  }
+
+  .vs-pro-nav-pill__label {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px 0 18px;
+    font-family: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", Inter, Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .vs-pro-nav-pill__label span + span {
+    margin-top: 2px;
+  }
+
+  .vs-pro-nav-pill__arrow {
+    flex: 0 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    line-height: 1;
+    border-left: 1px solid rgba(255,255,255,0.72);
+    text-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+  }
+
+  .vs-pro-nav-pill--primary {
+    background:
+      linear-gradient(90deg, #4720da 0%, #7657ee 45%, #c4b9f7 100%) !important;
+    color: #ffffff !important;
+    border-color: rgba(135, 105, 243, 0.74) !important;
+  }
+
+  .vs-pro-nav-pill--primary .vs-pro-nav-pill__arrow {
+    color: #ffffff;
+    border-left-color: rgba(255,255,255,0.52);
+    background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+  }
+
+  .vs-pro-nav-pill--secondary {
+    background:
+      linear-gradient(90deg, #f8fbff 0%, #edf4ff 58%, #e4eefc 100%) !important;
+    color: #071326 !important;
+    border-color: rgba(191, 219, 254, 0.9) !important;
+  }
+
+  .vs-pro-nav-pill--secondary .vs-pro-nav-pill__arrow {
+    color: #0f172a;
+    border-left-color: rgba(255,255,255,0.92);
+    background: linear-gradient(180deg, rgba(255,255,255,0.40), rgba(255,255,255,0.12));
+  }
+
+  @media (max-width: 1240px) {
+    .vs-pro-nav-actions {
+      gap: 10px !important;
+      transform: translateX(56px);
+    }
+
+    .vs-pro-nav-pill {
+      min-width: 182px;
+      height: 48px;
+    }
+
+    .vs-pro-nav-pill__label {
+      font-size: 12px;
+      padding-left: 15px;
+      padding-right: 14px;
+    }
+
+    .vs-pro-nav-pill__arrow {
+      flex-basis: 56px;
+      font-size: 31px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .vs-pro-nav-actions {
+      transform: none;
+    }
+
+    .vs-pro-nav-pill {
+      display: none !important;
+    }
+  }
+</style>
+
+<script id="vs-home-header-cta-redesign-script-v59">
+(function () {
+  const normalize = (value) => (value || '').replace(/\s+/g, ' ').trim();
+
+  function setBtn(btn, { href, variant, lines }) {
+    if (!btn) return;
+    btn.href = href;
+    btn.className = `vs-pro-nav-pill ${variant}`;
+    btn.setAttribute('data-vs-nav-upgraded', '1');
+    btn.innerHTML = `
+      <span class="vs-pro-nav-pill__label">
+        <span>${lines[0]}</span>
+        <span>${lines[1]}</span>
+      </span>
+      <span class="vs-pro-nav-pill__arrow" aria-hidden="true">›</span>
+    `;
+  }
+
+  function enhanceDesktop() {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    let packageBtn = Array.from(header.querySelectorAll('a')).find((a) => {
+      const txt = normalize(a.textContent);
+      return txt.startsWith('Koupit balíček') || txt.includes('Prozkoumat balíčky');
+    });
+
+    if (!packageBtn) return;
+
+    let wrap = packageBtn.parentElement;
+    if (!wrap) return;
+    wrap.classList.add('vs-pro-nav-actions');
+
+    let articleBtn = Array.from(wrap.querySelectorAll('a')).find((a) => {
+      const txt = normalize(a.textContent);
+      return txt.includes('Koupit článek') || txt.includes('Prozkoumat články');
+    });
+
+    if (!articleBtn) {
+      articleBtn = document.createElement('a');
+      wrap.appendChild(articleBtn);
+    }
+
+    setBtn(packageBtn, {
+      href: '#nabidka',
+      variant: 'vs-pro-nav-pill--primary',
+      lines: ['Prozkoumat', 'balíčky']
+    });
+
+    setBtn(articleBtn, {
+      href: '/blog',
+      variant: 'vs-pro-nav-pill--secondary',
+      lines: ['Prozkoumat', 'články']
+    });
+  }
+
+  function enhanceMobile() {
+    const header = document.querySelector('header');
+    if (!header) return;
+    const mobileNav = Array.from(header.querySelectorAll('nav')).find((nav) => /flex-col/.test(nav.className || ''));
+    if (!mobileNav) return;
+
+    const links = Array.from(mobileNav.querySelectorAll('a'));
+    const mobilePackage = links.find((a) => {
+      const txt = normalize(a.textContent);
+      return txt.startsWith('Koupit balíček') || txt.includes('Prozkoumat balíčky');
+    });
+    if (mobilePackage) {
+      mobilePackage.textContent = 'Prozkoumat balíčky';
+      mobilePackage.href = '#nabidka';
+    }
+
+    let mobileArticle = links.find((a) => {
+      const txt = normalize(a.textContent);
+      return txt.startsWith('Koupit článek') || txt.includes('Prozkoumat články');
+    });
+    if (!mobileArticle) {
+      mobileArticle = document.createElement('a');
+      mobileNav.appendChild(mobileArticle);
+    }
+    mobileArticle.textContent = 'Prozkoumat články';
+    mobileArticle.href = '/blog';
+  }
+
+  function run() {
+    enhanceDesktop();
+    enhanceMobile();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+</body>
+</html>

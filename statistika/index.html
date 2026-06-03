@@ -1,0 +1,167 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/balicky/statistika"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Přesměrování</title><script>location.replace('/balicky/statistika');</script>
+<style id="vs-home-hero-nav-fixes-v23">
+  .vs-header-action-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .vs-buy-article-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(255, 255, 255, 0.92);
+    color: #0f172a;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, color .18s ease;
+  }
+
+  .vs-buy-article-btn:hover {
+    transform: translateY(-1px);
+    color: #1d4ed8;
+    border-color: rgba(59, 130, 246, 0.3);
+    box-shadow: 0 14px 32px rgba(37, 99, 235, 0.14);
+  }
+
+  #uvod .vs-home-primary-cta {
+    min-height: 60px !important;
+    padding: 0 30px !important;
+    border-radius: 9999px !important;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e40af 100%) !important;
+    color: #fff !important;
+    font-size: 1.02rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.018em !important;
+    box-shadow: 0 18px 42px rgba(37, 99, 235, 0.26) !important;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease !important;
+  }
+
+  #uvod .vs-home-primary-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 48px rgba(37, 99, 235, 0.28) !important;
+    filter: saturate(1.02);
+  }
+
+  #uvod .vs-home-primary-cta svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .vs-stat-number {
+    font-weight: 600 !important;
+    color: #24364b !important;
+    letter-spacing: -0.028em !important;
+    line-height: 1.02 !important;
+    font-size: clamp(1.62rem, 1.85vw, 2.02rem) !important;
+  }
+
+  @media (max-width: 900px) {
+    .vs-header-action-wrap {
+      gap: 10px;
+    }
+  }
+</style>
+
+
+<script id="vs-home-hero-nav-fixes-script-v23">
+(function () {
+  const normalize = (value) => (value || '').replace(/\s+/g, ' ').trim();
+
+  function reorderNav(nav) {
+    if (!nav) return;
+    const desired = ['Balíčky', 'Články pro závěrečné práce', 'O autorovi', 'Kontakt'];
+    const links = Array.from(nav.querySelectorAll('a'));
+    const lookup = new Map();
+    links.forEach((link) => lookup.set(normalize(link.textContent), link));
+    desired.forEach((label) => {
+      const link = lookup.get(label);
+      if (link) nav.appendChild(link);
+    });
+  }
+
+  function enhanceHeader() {
+    const header = document.querySelector('header');
+    if (!header) return;
+
+    const navs = Array.from(header.querySelectorAll('nav'));
+    navs.forEach(reorderNav);
+
+    const desktopBuy = Array.from(header.querySelectorAll('a')).find((a) => normalize(a.textContent).startsWith('Koupit balíček'));
+    if (desktopBuy) {
+      const wrap = desktopBuy.parentElement;
+      if (wrap) {
+        wrap.classList.add('vs-header-action-wrap');
+        if (!wrap.querySelector('.vs-buy-article-btn')) {
+          const articleBtn = document.createElement('a');
+          articleBtn.href = '/clenstvi';
+          articleBtn.className = 'vs-buy-article-btn';
+          articleBtn.textContent = 'Koupit článek';
+          wrap.appendChild(articleBtn);
+        }
+      }
+    }
+
+    const mobileNav = navs.find((nav) => /flex-col/.test(nav.className || ''));
+    if (mobileNav && !Array.from(mobileNav.querySelectorAll('a')).some((a) => normalize(a.textContent) === 'Koupit článek')) {
+      const mobileArticle = document.createElement('a');
+      mobileArticle.href = '/clenstvi';
+      mobileArticle.textContent = 'Koupit článek';
+      mobileNav.appendChild(mobileArticle);
+      reorderNav(mobileNav);
+    }
+  }
+
+  function enhanceHero() {
+    const hero = document.getElementById('uvod');
+    if (!hero) return;
+
+    const primary = Array.from(hero.querySelectorAll('a')).find((a) => normalize(a.textContent).startsWith('Koupit balíček'));
+    if (primary) {
+      primary.classList.add('vs-home-primary-cta');
+      const svg = primary.querySelector('svg');
+      primary.textContent = 'Chci mít práci hotovou';
+      if (svg) primary.appendChild(svg);
+    }
+
+    const secondary = Array.from(hero.querySelectorAll('a')).find((a) => normalize(a.textContent).includes('Užitečné články k závěrečným pracím a studiu'));
+    if (secondary) secondary.remove();
+  }
+
+  function enhanceStats() {
+    const targetValues = new Set(['1000+', 'ČR + SR', '0']);
+    const all = Array.from(document.querySelectorAll('body *'));
+    all.forEach((el) => {
+      if (el.children.length) return;
+      const text = normalize(el.textContent);
+      if (targetValues.has(text)) {
+        el.classList.add('vs-stat-number');
+      }
+    });
+  }
+
+  function run() {
+    enhanceHeader();
+    enhanceHero();
+    enhanceStats();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run);
+  } else {
+    run();
+  }
+  window.addEventListener('load', run);
+  setTimeout(run, 300);
+  setTimeout(run, 1200);
+})();
+</script>
+
+</head><body style="font-family:Segoe UI,Arial,sans-serif;padding:2rem">Přesměrování na statistický balíček… <a href="/balicky/statistika">Pokračovat</a></body></html>

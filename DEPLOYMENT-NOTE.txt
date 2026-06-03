@@ -1,0 +1,1 @@
+Tato verze zamerne neobsahuje vercel.json. Pokud Vercel stale hlasi chybu 'Invalid vercel.json file provided', je v GitHub repozitari pravdepodobne stale stary vercel.json. Smazte jej z rootu repozitare a potom provedte novy deploy.
